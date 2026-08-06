@@ -202,6 +202,7 @@
     .project-row.cur-asv:hover    { cursor: url('cursor-boat.svg') 12 12, pointer; }
     .project-row.cur-soccer:hover { cursor: url('cursor-soccer.svg') 12 12, pointer; }
     .project-row.cur-rfid:hover   { cursor: url('cursor-wifi.svg') 12 12, pointer; }
+    .project-row.cur-homelab:hover { cursor: url('cursor-terminal.svg') 12 12, pointer; }
 
     .project-row-top {
       display: flex;
@@ -560,6 +561,23 @@
           <span>RFID / NFC</span>
         </div>
       </button>
+
+      <button type="button" class="project-row cur-homelab" onclick="openModal('homelab', this)">
+        <div class="project-row-top">
+          <div class="project-title-group">
+            <span class="project-idx">04</span>
+            <span class="project-title">Home Lab Automation Stack</span>
+          </div>
+          <span class="project-arrow">→</span>
+        </div>
+        <div class="project-sub">Ten self-hosted services and four local-LLM scripts, remote-controlled over WhatsApp — no cloud, no exposed ports.</div>
+        <div class="project-tags">
+          <span>Docker / Compose</span>
+          <span>Self-Hosted LLMs</span>
+          <span>Python Automation</span>
+          <span>WhatsApp Bridge</span>
+        </div>
+      </button>
     </section>
 
     <!-- Skills -->
@@ -692,6 +710,53 @@ const projects = {
         <span>NeoPixel</span>
       </div>
       <a class="modal-link" href="https://github.com/trusten5/esp32-wifi-message-display" target="_blank">view on github →</a>
+    </div>
+  `,
+
+  homelab: `
+    <h2 class="modal-title">Home Lab Automation Stack</h2>
+    <p class="modal-sub">Docker Compose · Ollama · Caddy · FastAPI · WhatsApp</p>
+    <img class="modal-img" src="homelab_architecture.svg" alt="Architecture diagram: WhatsApp routes into a FastAPI bridge, which reaches into a LAN-only Docker network fronted by Caddy, with Ollama running as a separate host process" />
+    <div class="modal-body">
+      <p>
+        Ten Docker services on one home-network host: chat UIs for local models (Open WebUI,
+        LibreChat) alongside a personal knowledge base (AnythingLLM), OCR document search
+        (Paperless-ngx), private metasearch (SearXNG), and a monitoring stack (Uptime Kuma,
+        ntfy, Portainer) — all fronted by Caddy as a single reverse proxy. Ollama runs directly
+        on the host, serving <strong>deepseek-r1:8b</strong> for chat and <strong>qwen2.5vl:7b</strong>
+        for OCR to every container that needs inference.
+      </p>
+      <p>
+        Everything sits on one Docker network behind Caddy, which maps clean <code>*.home</code>
+        hostnames to each container instead of remembering port numbers. Ollama lives outside
+        Docker on the host itself — containers reach it through <code>host.docker.internal</code>
+        rather than over the network. None of it leaves the LAN: no port forwarding, no public
+        DNS, no tunnel. The <code>*.home</code> addresses only resolve on my own machine, via
+        manual <code>/etc/hosts</code> entries.
+      </p>
+      <p>
+        Built for local-only inference — privacy and zero marginal cost per query — and as a
+        real excuse to get hands-on with Docker networking and a reverse proxy instead of just
+        reading about them. Three scripts close the loop on a personal knowledge base: a reading
+        digest, a daily arXiv/HuggingFace tracker, and a handwritten-notes transcriber all land
+        in AnythingLLM automatically instead of staying scattered across apps. A fourth watches
+        job boards by keyword — no LLM needed for that one. The most interesting part, though,
+        wasn't any dashboard — it was the WhatsApp bridge that lets me trigger any of it remotely,
+        since a dashboard I have to be at my desk to check isn't that useful. Every webhook is
+        HMAC-verified against a phone-number allowlist that fails closed: no match means silence,
+        not even an error reply.
+      </p>
+      <p style="font-size: 12px; color: var(--ink-3);">
+        Everything above stays on the LAN — no public link, screenshots only.
+      </p>
+      <div class="modal-tags">
+        <span>Docker Compose</span>
+        <span>Ollama / Local LLMs</span>
+        <span>RAG / AnythingLLM</span>
+        <span>Python Automation</span>
+        <span>FastAPI</span>
+        <span>WhatsApp Bridge</span>
+      </div>
     </div>
   `,
 };

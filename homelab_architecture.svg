@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="496" viewBox="0 0 1240 496" font-family="ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace">
+  <defs>
+    <marker id="arrowAccent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#5fd4a0"/>
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 Z" fill="#8a8780"/>
+    </marker>
+  </defs>
+
+  <rect width="1240" height="496" fill="#121210"/>
+
+  <!-- phone / whatsapp -->
+  <rect x="70" y="205" width="50" height="90" rx="8" fill="none" stroke="#a6a39c" stroke-width="2.5"/>
+  <rect x="78" y="216" width="34" height="56" rx="2" fill="none" stroke="#a6a39c" stroke-width="1.6"/>
+  <circle cx="95" cy="286" r="3" fill="#a6a39c"/>
+  <text x="95" y="322" text-anchor="middle" font-size="16" fill="#e8e6e1" font-weight="600">WhatsApp</text>
+  <text x="95" y="344" text-anchor="middle" font-size="13" fill="#8a8780">"digest" / "status"</text>
+
+  <line x1="122" y1="248" x2="234" y2="245" stroke="#5fd4a0" stroke-width="3" marker-end="url(#arrowAccent)"/>
+
+  <!-- outer lan boundary -->
+  <rect x="210" y="40" width="1000" height="420" rx="4" fill="none" stroke="#3a3a34" stroke-width="2.5" stroke-dasharray="10 8"/>
+  <text x="232" y="72" font-size="16" letter-spacing="0.06em" fill="#8a8780" font-weight="600">HOME NETWORK — LAN ONLY</text>
+  <text x="232" y="94" font-size="13" fill="#66645e">no port forwarding · no public DNS</text>
+
+  <!-- lab-console -->
+  <rect x="240" y="190" width="210" height="110" fill="#161613" stroke="#3a3a34" stroke-width="2.5"/>
+  <text x="345" y="228" text-anchor="middle" font-size="20" font-weight="700" fill="#e8e6e1">lab-console</text>
+  <text x="345" y="252" text-anchor="middle" font-size="15" fill="#a6a39c">FastAPI</text>
+  <text x="345" y="274" text-anchor="middle" font-size="13" fill="#8a8780">HMAC + allowlist</text>
+
+  <!-- ollama -->
+  <rect x="240" y="330" width="210" height="110" fill="#161613" stroke="#3a3a34" stroke-width="2.5"/>
+  <text x="345" y="364" text-anchor="middle" font-size="20" font-weight="700" fill="#e8e6e1">Ollama</text>
+  <text x="345" y="388" text-anchor="middle" font-size="13" fill="#a6a39c">host process</text>
+  <text x="345" y="410" text-anchor="middle" font-size="12" fill="#8a8780">deepseek-r1:8b · qwen2.5vl:7b</text>
+
+  <!-- connectors from lab-console / ollama into docker network -->
+  <line x1="450" y1="245" x2="538" y2="245" stroke="#8a8780" stroke-width="2.2" stroke-dasharray="6 6" marker-end="url(#arrowMuted)"/>
+
+  <line x1="450" y1="385" x2="538" y2="385" stroke="#8a8780" stroke-width="2.2" stroke-dasharray="6 6" marker-end="url(#arrowMuted)"/>
+  <text x="494" y="372" text-anchor="middle" font-size="9.5" fill="#66645e">docker.internal</text>
+
+  <!-- docker network -->
+  <rect x="540" y="100" width="640" height="340" fill="none" stroke="#3a3a34" stroke-width="2.5" stroke-dasharray="4 6"/>
+  <text x="560" y="126" font-size="15" letter-spacing="0.05em" fill="#8a8780" font-weight="600">DOCKER NETWORK</text>
+
+  <!-- caddy -->
+  <rect x="570" y="140" width="585" height="60" fill="#5fd4a013" stroke="#5fd4a0" stroke-width="2.5"/>
+  <text x="862" y="167" text-anchor="middle" font-size="20" font-weight="700" fill="#e8e6e1">Caddy — reverse proxy</text>
+  <text x="862" y="187" text-anchor="middle" font-size="13" fill="#a6a39c">*.home hostnames</text>
+
+  <!-- connectors caddy -> services -->
+  <line x1="638" y1="200" x2="638" y2="228" stroke="#5fd4a0" stroke-width="2.2" marker-end="url(#arrowAccent)"/>
+  <line x1="788" y1="200" x2="788" y2="228" stroke="#5fd4a0" stroke-width="2.2" marker-end="url(#arrowAccent)"/>
+  <line x1="938" y1="200" x2="938" y2="228" stroke="#5fd4a0" stroke-width="2.2" marker-end="url(#arrowAccent)"/>
+  <line x1="1088" y1="200" x2="1088" y2="228" stroke="#5fd4a0" stroke-width="2.2" marker-end="url(#arrowAccent)"/>
+
+  <!-- service boxes -->
+  <rect x="570" y="230" width="135" height="120" fill="#161613" stroke="#3a3a34" stroke-width="2"/>
+  <text x="638" y="266" text-anchor="middle" font-size="15" font-weight="600" fill="#e8e6e1">Open WebUI</text>
+  <text x="638" y="288" text-anchor="middle" font-size="15" font-weight="600" fill="#e8e6e1">LibreChat</text>
+  <text x="638" y="316" text-anchor="middle" font-size="12" fill="#8a8780">chat UIs</text>
+
+  <rect x="720" y="230" width="135" height="120" fill="#161613" stroke="#3a3a34" stroke-width="2"/>
+  <text x="788" y="276" text-anchor="middle" font-size="15" font-weight="600" fill="#e8e6e1">AnythingLLM</text>
+  <text x="788" y="316" text-anchor="middle" font-size="12" fill="#8a8780">knowledge base</text>
+
+  <rect x="870" y="230" width="135" height="120" fill="#161613" stroke="#3a3a34" stroke-width="2"/>
+  <text x="938" y="266" text-anchor="middle" font-size="15" font-weight="600" fill="#e8e6e1">Paperless-ngx</text>
+  <text x="938" y="288" text-anchor="middle" font-size="15" font-weight="600" fill="#e8e6e1">SearXNG</text>
+  <text x="938" y="316" text-anchor="middle" font-size="12" fill="#8a8780">OCR + search</text>
+
+  <rect x="1020" y="230" width="135" height="120" fill="#161613" stroke="#3a3a34" stroke-width="2"/>
+  <text x="1088" y="266" text-anchor="middle" font-size="15" font-weight="600" fill="#e8e6e1">Uptime Kuma</text>
+  <text x="1088" y="288" text-anchor="middle" font-size="13" fill="#e8e6e1">ntfy · Portainer</text>
+  <text x="1088" y="316" text-anchor="middle" font-size="12" fill="#8a8780">monitoring / ops</text>
+</svg>
