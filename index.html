@@ -415,6 +415,29 @@
       margin-top: 10px;
     }
 
+    .mini-icon {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      vertical-align: -2px;
+      margin: 0 1px;
+    }
+
+    .mini-icon svg { display: block; transform-origin: 50% 50%; }
+
+    .mini-icon.spin svg { animation: mini-spin 3.2s linear infinite; }
+    .mini-icon.pulse svg { animation: mini-pulse 1.8s ease-in-out infinite; }
+
+    @keyframes mini-spin { to { transform: rotate(360deg); } }
+    @keyframes mini-pulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.9); }
+      50%      { opacity: 1;    transform: scale(1.1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mini-icon.spin svg, .mini-icon.pulse svg { animation: none; }
+    }
+
     /* ── Footer ── */
     footer {
       margin-top: 80px;
@@ -619,7 +642,26 @@
         </div>
         <div class="edu-year">2024 – 2028</div>
       </div>
-      <div class="edu-detail">Dean's List &nbsp;·&nbsp; NCAA DIII Soccer</div>
+      <div class="edu-detail">
+        <span class="mini-icon pulse" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
+          <path d="M9 4.2C7.1 4.2 5.6 5.7 5.5 7.5C4.1 8 3.1 9.3 3.1 10.9C3.1 12.3 3.9 13.6 5.1 14.2C5 14.5 5 14.8 5 15.1C5 17 6.5 18.6 8.4 18.7C8.9 20 10.2 21 11.7 21L12.3 21C13.8 21 15.1 20 15.6 18.7C17.5 18.6 19 17 19 15.1C19 14.8 19 14.5 18.9 14.2C20.1 13.6 20.9 12.3 20.9 10.9C20.9 9.3 19.9 8 18.5 7.5C18.4 5.7 16.9 4.2 15 4.2C13.9 4.2 13 4.7 12.4 5.4C11.8 4.7 10.9 4.2 9 4.2Z" stroke="#5fd4a0" stroke-width="0.9" stroke-linejoin="round"/>
+          <path d="M12 6.2C11.3 7.5 11.3 9 12 10.2C12.7 11.4 12.7 12.9 12 14.2C11.3 15.5 11.3 17 12 18.3" stroke="#5fd4a0" stroke-width="0.8" stroke-linecap="round"/>
+          <path d="M8 8.6C8.9 9 9.5 9.8 9.6 10.8" stroke="#5fd4a0" stroke-width="0.7" stroke-linecap="round"/>
+          <path d="M8.2 13C9 13.3 9.5 14 9.7 14.8" stroke="#5fd4a0" stroke-width="0.7" stroke-linecap="round"/>
+          <path d="M16.2 8.6C15.3 9 14.7 9.8 14.6 10.8" stroke="#5fd4a0" stroke-width="0.7" stroke-linecap="round"/>
+          <path d="M16 13C15.2 13.3 14.7 14 14.5 14.8" stroke="#5fd4a0" stroke-width="0.7" stroke-linecap="round"/>
+        </svg></span>
+        Dean's List &nbsp;·&nbsp; NCAA DIII Soccer
+        <span class="mini-icon spin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="#5fd4a0" stroke-width="1.4"/>
+          <polygon points="12,8.6 15.23,10.95 14,14.75 10,14.75 8.77,10.95" stroke="#5fd4a0" stroke-width="1.1" stroke-linejoin="round"/>
+          <line x1="12" y1="8.6" x2="12" y2="3.6" stroke="#5fd4a0" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="15.23" y1="10.95" x2="20" y2="9.4" stroke="#5fd4a0" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="14" y1="14.75" x2="16.94" y2="18.8" stroke="#5fd4a0" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="10" y1="14.75" x2="7.06" y2="18.8" stroke="#5fd4a0" stroke-width="1.1" stroke-linecap="round"/>
+          <line x1="8.77" y1="10.95" x2="4.01" y2="9.4" stroke="#5fd4a0" stroke-width="1.1" stroke-linecap="round"/>
+        </svg></span>
+      </div>
     </section>
 
     <!-- Footer -->
