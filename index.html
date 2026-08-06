@@ -203,6 +203,8 @@
     .project-row.cur-soccer:hover { cursor: url('cursor-soccer.svg') 12 12, pointer; }
     .project-row.cur-rfid:hover   { cursor: url('cursor-wifi.svg') 12 12, pointer; }
     .project-row.cur-homelab:hover { cursor: url('cursor-terminal.svg') 12 12, pointer; }
+    .project-row.cur-casefile:hover { cursor: url('cursor-folder.svg') 12 12, pointer; }
+    .project-row.cur-ghostpost:hover { cursor: url('cursor-ghost.svg') 12 12, pointer; }
 
     .project-row-top {
       display: flex;
@@ -624,10 +626,27 @@
         </div>
       </button>
 
-      <button type="button" class="project-row cur-homelab" onclick="openModal('homelab', this)">
+      <button type="button" class="project-row cur-casefile" onclick="openModal('casefile', this)">
         <div class="project-row-top">
           <div class="project-title-group">
             <span class="project-idx">02</span>
+            <span class="project-title">Casefile</span>
+          </div>
+          <span class="project-arrow">→</span>
+        </div>
+        <div class="project-sub">Full-stack job-search SaaS — a live feed scraped daily across ~225 companies, paired with an application tracker and a referral graph.</div>
+        <div class="project-tags">
+          <span>Next.js / React 19</span>
+          <span>Postgres (Supabase)</span>
+          <span>Clerk + Stripe</span>
+          <span>Cron Scraping Pipeline</span>
+        </div>
+      </button>
+
+      <button type="button" class="project-row cur-homelab" onclick="openModal('homelab', this)">
+        <div class="project-row-top">
+          <div class="project-title-group">
+            <span class="project-idx">03</span>
             <span class="project-title">Home Lab Automation Stack</span>
           </div>
           <span class="project-arrow">→</span>
@@ -641,10 +660,27 @@
         </div>
       </button>
 
+      <button type="button" class="project-row cur-ghostpost" onclick="openModal('ghostpost', this)">
+        <div class="project-row-top">
+          <div class="project-title-group">
+            <span class="project-idx">04</span>
+            <span class="project-title">GhostPost</span>
+          </div>
+          <span class="project-arrow">→</span>
+        </div>
+        <div class="project-sub">Unattended AI content pipeline — drafts and renders data-grounded marketing slideshows twice daily, with cost-aware LLM routing and zero third-party infra.</div>
+        <div class="project-tags">
+          <span>TypeScript</span>
+          <span>Claude API</span>
+          <span>LLM Routing</span>
+          <span>launchd Automation</span>
+        </div>
+      </button>
+
       <button type="button" class="project-row cur-soccer" onclick="openModal('soccer', this)">
         <div class="project-row-top">
           <div class="project-title-group">
-            <span class="project-idx">03</span>
+            <span class="project-idx">05</span>
             <span class="project-title">Soccer Analytics Pipeline</span>
           </div>
           <span class="project-arrow">→</span>
@@ -661,7 +697,7 @@
       <button type="button" class="project-row cur-rfid" onclick="openModal('rfid', this)">
         <div class="project-row-top">
           <div class="project-title-group">
-            <span class="project-idx">04</span>
+            <span class="project-idx">06</span>
             <span class="project-title">WiFi Message Display</span>
           </div>
           <span class="project-arrow">→</span>
@@ -807,6 +843,41 @@ const projects = {
     </div>
   `,
 
+  casefile: `
+    <h2 class="modal-title">Casefile</h2>
+    <p class="modal-sub">Next.js 16 · Postgres · Clerk · Stripe · Vercel</p>
+    <a class="modal-link" href="https://casefile.site" target="_blank">visit casefile.site →</a>
+    <a class="modal-link" href="https://github.com/trusten5/casefile" target="_blank" style="margin-left: 16px;">view on github →</a>
+    <div class="modal-body">
+      <p>
+        A full-stack job-search platform built solo, end to end: a public feed aggregating live
+        postings scraped daily across roughly 225 companies via the Greenhouse, Lever, and Ashby
+        APIs, paired with an application tracker (funnel view) and a networking/referral tracker.
+        Auth runs through <strong>Clerk</strong>, billing through <strong>Stripe</strong>, and the
+        schema lives in a production Postgres database on Supabase.
+      </p>
+      <p>
+        Scraping runs on an automated cron schedule with self-healing dead-link detection, so
+        listings stay accurate with zero manual upkeep — schema design through production deploy
+        on Vercel, one person end to end.
+      </p>
+      <p>
+        Beyond the feed: funnel-view application tracking, a referral/networking graph, saved
+        searches, and an admin moderation workflow for user-reported issues. Built to solve my own
+        job search — one place for postings, applications, and the people I'd talked to, instead
+        of three disconnected tools.
+      </p>
+      <div class="modal-tags">
+        <span>Next.js 16 / React 19</span>
+        <span>TypeScript</span>
+        <span>Postgres (Supabase)</span>
+        <span>Clerk Auth</span>
+        <span>Stripe Billing</span>
+        <span>Cron Scraping Pipeline</span>
+      </div>
+    </div>
+  `,
+
   soccer: `
     <h2 class="modal-title">Soccer Analytics Pipeline</h2>
     <p class="modal-sub">Priori Sport — production ML for professional tracking data</p>
@@ -896,6 +967,38 @@ const projects = {
         <span>Python Automation</span>
         <span>FastAPI</span>
         <span>WhatsApp Bridge</span>
+      </div>
+    </div>
+  `,
+
+  ghostpost: `
+    <h2 class="modal-title">GhostPost</h2>
+    <p class="modal-sub">TypeScript · Claude API · OpenRouter · launchd</p>
+    <a class="modal-link" href="https://github.com/trusten5/ghostpost" target="_blank">view on github →</a>
+    <div class="modal-body">
+      <p>
+        A small, opinionated content-automation pipeline that runs twice daily, unattended,
+        drafting and rendering slideshow marketing posts for a faceless TikTok/Pinterest account.
+        Every post is grounded in real hiring data pulled live from a production database, and
+        cross-run memory keeps it from repeating a hook or tactic it's already used.
+      </p>
+      <p>
+        LLM calls route through OpenRouter first to spend down free credit, falling back to a
+        direct Anthropic call when needed, with a daily research step powered by Anthropic's
+        native <code>web_search</code> tool for grounding beyond the database. A human-review
+        checkpoint sits before anything goes out.
+      </p>
+      <p>
+        Delivery runs end to end on launchd scheduling and AppleScript/Mail.app scripting — no
+        third-party email infrastructure, just the machine doing its job twice a day unattended.
+      </p>
+      <div class="modal-tags">
+        <span>TypeScript</span>
+        <span>Claude API</span>
+        <span>OpenRouter Routing</span>
+        <span>web_search Tool</span>
+        <span>launchd</span>
+        <span>AppleScript / Mail.app</span>
       </div>
     </div>
   `,
