@@ -368,7 +368,7 @@
       padding-bottom: 2px;
       transition: color 0.2s, border-color 0.2s;
       display: inline-block;
-      margin-top: 24px;
+      margin-bottom: 24px;
     }
     .modal-link:hover { color: var(--accent); border-color: var(--accent); }
 
@@ -528,10 +528,27 @@
         </div>
       </button>
 
-      <button type="button" class="project-row cur-soccer" onclick="openModal('soccer', this)">
+      <button type="button" class="project-row cur-homelab" onclick="openModal('homelab', this)">
         <div class="project-row-top">
           <div class="project-title-group">
             <span class="project-idx">02</span>
+            <span class="project-title">Home Lab Automation Stack</span>
+          </div>
+          <span class="project-arrow">→</span>
+        </div>
+        <div class="project-sub">Ten self-hosted services and four local-LLM scripts, remote-controlled over WhatsApp — no cloud, no exposed ports.</div>
+        <div class="project-tags">
+          <span>Docker / Compose</span>
+          <span>Self-Hosted LLMs</span>
+          <span>Python Automation</span>
+          <span>WhatsApp Bridge</span>
+        </div>
+      </button>
+
+      <button type="button" class="project-row cur-soccer" onclick="openModal('soccer', this)">
+        <div class="project-row-top">
+          <div class="project-title-group">
+            <span class="project-idx">03</span>
             <span class="project-title">Soccer Analytics Pipeline</span>
           </div>
           <span class="project-arrow">→</span>
@@ -548,7 +565,7 @@
       <button type="button" class="project-row cur-rfid" onclick="openModal('rfid', this)">
         <div class="project-row-top">
           <div class="project-title-group">
-            <span class="project-idx">03</span>
+            <span class="project-idx">04</span>
             <span class="project-title">WiFi Message Display</span>
           </div>
           <span class="project-arrow">→</span>
@@ -559,23 +576,6 @@
           <span>C++ / Arduino</span>
           <span>MQTT</span>
           <span>RFID / NFC</span>
-        </div>
-      </button>
-
-      <button type="button" class="project-row cur-homelab" onclick="openModal('homelab', this)">
-        <div class="project-row-top">
-          <div class="project-title-group">
-            <span class="project-idx">04</span>
-            <span class="project-title">Home Lab Automation Stack</span>
-          </div>
-          <span class="project-arrow">→</span>
-        </div>
-        <div class="project-sub">Ten self-hosted services and four local-LLM scripts, remote-controlled over WhatsApp — no cloud, no exposed ports.</div>
-        <div class="project-tags">
-          <span>Docker / Compose</span>
-          <span>Self-Hosted LLMs</span>
-          <span>Python Automation</span>
-          <span>WhatsApp Bridge</span>
         </div>
       </button>
     </section>
@@ -650,6 +650,7 @@ const projects = {
   asv: `
     <h2 class="modal-title">Autonomous Surface Vehicle</h2>
     <p class="modal-sub">E80: Experimental Engineering — Harvey Mudd College, May 2025</p>
+    <a class="modal-link" href="E80_Final_Report.pdf" target="_blank">read the full report →</a>
     <img class="modal-img" src="asv_poster.jpg" alt="Trusten presenting the ASV at the E80 poster session" />
     <div class="modal-body">
       <p>
@@ -666,7 +667,6 @@ const projects = {
         <span>3D Printed Payload</span>
         <span>Ocean Deployment</span>
       </div>
-      <a class="modal-link" href="E80_Final_Report.pdf" target="_blank">read the full report →</a>
     </div>
   `,
 
@@ -695,6 +695,7 @@ const projects = {
   rfid: `
     <h2 class="modal-title">WiFi Message Display</h2>
     <p class="modal-sub">ESP32 · MQTT · RFID-RC522 · SSD1306 OLED</p>
+    <a class="modal-link" href="https://github.com/trusten5/esp32-wifi-message-display" target="_blank">view on github →</a>
     <div class="modal-body">
       <p>
         WiFi-connected physical message display built on an ESP32. An LED ring lights up when
@@ -709,13 +710,13 @@ const projects = {
         <span>SSD1306 OLED</span>
         <span>NeoPixel</span>
       </div>
-      <a class="modal-link" href="https://github.com/trusten5/esp32-wifi-message-display" target="_blank">view on github →</a>
     </div>
   `,
 
   homelab: `
     <h2 class="modal-title">Home Lab Automation Stack</h2>
     <p class="modal-sub">Docker Compose · Ollama · Caddy · FastAPI · WhatsApp</p>
+    <a class="modal-link" href="https://github.com/trusten5/home-lab" target="_blank">view on github →</a>
     <img class="modal-img" src="homelab_architecture.svg" alt="Architecture diagram: WhatsApp routes into a FastAPI bridge, which reaches into a LAN-only Docker network fronted by Caddy, with Ollama running as a separate host process" />
     <div class="modal-body">
       <p>
@@ -759,7 +760,6 @@ const projects = {
         <span>FastAPI</span>
         <span>WhatsApp Bridge</span>
       </div>
-      <a class="modal-link" href="https://github.com/trusten5/home-lab" target="_blank">view on github →</a>
     </div>
   `,
 };
