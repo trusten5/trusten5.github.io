@@ -478,6 +478,31 @@
       .blink-cursor { animation: none; }
     }
 
+    /* ── Activity ── */
+    .github-graph-link {
+      display: block;
+      border: 1px solid var(--rule);
+      background: var(--bg-2);
+      padding: 16px 18px;
+      overflow-x: auto;
+      text-decoration: none;
+      transition: border-color 0.2s;
+      max-width: 480px;
+    }
+    .github-graph-link:hover { border-color: var(--accent); }
+    .github-graph-link img {
+      display: block;
+      width: 100%;
+      min-width: 420px;
+      filter: invert(1) hue-rotate(180deg);
+    }
+
+    .github-graph-caption {
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 10px;
+    }
+
     /* ── Footer ── */
     footer {
       margin-top: 80px;
@@ -711,6 +736,18 @@
           <line x1="8.77" y1="10.95" x2="4.01" y2="9.4" stroke="#5fd4a0" stroke-width="1.1" stroke-linecap="round"/>
         </svg></span>
       </div>
+    </section>
+
+    <!-- Activity -->
+    <section>
+      <div class="section-head">
+        <span class="section-idx">04</span>
+        <span class="section-title">Activity</span>
+      </div>
+      <a class="github-graph-link" href="https://github.com/trusten5" target="_blank">
+        <img src="https://ghchart.rshah.org/5fd4a0/trusten5" alt="Trusten's GitHub contribution graph" loading="lazy" />
+      </a>
+      <p class="github-graph-caption">commit activity, live from GitHub</p>
     </section>
 
     <!-- Footer -->
