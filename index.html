@@ -4,21 +4,35 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Trusten Lehmann-Karp</title>
+  <meta name="description" content="Trusten Lehmann-Karp — Engineering @ HMC '28. Applied ML systems and hardware projects, from production soccer analytics pipelines to embedded IoT devices." />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://trusten5.github.io/" />
+  <meta property="og:title" content="Trusten Lehmann-Karp" />
+  <meta property="og:description" content="Engineering @ HMC '28. Applied ML systems and hardware projects, from production soccer analytics pipelines to embedded IoT devices." />
+  <meta property="og:image" content="https://trusten5.github.io/asv_poster.jpg" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Trusten Lehmann-Karp" />
+  <meta name="twitter:description" content="Engineering @ HMC '28. Applied ML systems and hardware projects, from production soccer analytics pipelines to embedded IoT devices." />
+  <meta name="twitter:image" content="https://trusten5.github.io/asv_poster.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #f5f3ef;
-      --ink: #1a1814;
-      --ink-2: #5a564f;
-      --ink-3: #9a968f;
-      --rule: #ddd9d3;
-      --accent: #b84c2e;
-      --card-bg: #faf9f6;
-      --mono: 'DM Mono', monospace;
-      --serif: 'EB Garamond', Georgia, serif;
+      --bg: #0a0a0a;
+      --bg-2: #121210;
+      --ink: #e8e6e1;
+      --ink-2: #a6a39c;
+      --ink-3: #7a7772;
+      --rule: #232320;
+      --accent: #5fd4a0;
+      --mono: 'IBM Plex Mono', monospace;
     }
 
     html { scroll-behavior: smooth; }
@@ -26,254 +40,205 @@
     body {
       background: var(--bg);
       color: var(--ink);
-      font-family: var(--serif);
-      font-size: 18px;
-      line-height: 1.65;
+      font-family: var(--mono);
+      font-size: 15px;
+      line-height: 1.7;
       min-height: 100vh;
     }
 
-    .page {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 80px 32px 120px;
+    a { color: inherit; }
+
+    /* ── Shell ── */
+    .shell {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      min-height: 100vh;
     }
 
-    /* ── Header ── */
-    header { margin-bottom: 72px; }
-
-    .name {
-      font-size: clamp(2.2rem, 5vw, 3.4rem);
-      font-weight: 400;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin-bottom: 6px;
-    }
-
-    .name em {
-      font-style: italic;
-      color: var(--accent);
+    /* ── Sidebar ── */
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 56px 36px;
+      border-right: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
     }
 
     .tagline {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 300;
+      font-size: 11px;
+      font-weight: 400;
       color: var(--ink-3);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 28px;
+      letter-spacing: 0.06em;
+      margin-bottom: 20px;
     }
 
+    .name {
+      font-size: clamp(1.7rem, 2.4vw, 2.1rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+      margin-bottom: 24px;
+    }
+
+    .name .accent { color: var(--accent); }
+
     .bio {
-      font-size: 17px;
+      font-size: 13px;
       color: var(--ink-2);
-      max-width: 560px;
-      line-height: 1.75;
+      line-height: 1.8;
+      margin-bottom: 32px;
     }
 
     .bio a {
-      color: var(--ink);
       text-decoration: underline;
       text-decoration-color: var(--rule);
       text-underline-offset: 3px;
-      transition: text-decoration-color 0.2s;
+      transition: text-decoration-color 0.2s, color 0.2s;
     }
-    .bio a:hover { text-decoration-color: var(--accent); }
+    .bio a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
     .nav-links {
       display: flex;
-      gap: 24px;
-      margin-top: 28px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 32px;
     }
 
     .nav-link {
-      font-family: var(--mono);
       font-size: 12px;
-      font-weight: 300;
       color: var(--ink-2);
       text-decoration: none;
-      letter-spacing: 0.05em;
-      padding-bottom: 2px;
-      border-bottom: 1px solid var(--rule);
-      transition: color 0.2s, border-color 0.2s;
-    }
-
-    .nav-link:hover {
-      color: var(--accent);
-      border-color: var(--accent);
-    }
-
-    /* ── Section ── */
-    section { margin-bottom: 64px; }
-
-    .section-label {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 300;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-      margin-bottom: 20px;
+      letter-spacing: 0.03em;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
+      transition: color 0.2s;
+      width: fit-content;
     }
 
-    .section-label::after {
-      content: '';
-      flex: 1;
-      height: 1px;
-      background: var(--rule);
+    .nav-link::before {
+      content: '→';
+      color: var(--ink-3);
+      transition: color 0.2s, transform 0.2s;
     }
 
-    /* ── Work items ── */
-    .work-item {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 4px 16px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--rule);
+    .nav-link:hover { color: var(--accent); }
+    .nav-link:hover::before { color: var(--accent); transform: translateX(2px); }
+
+    /* ── Content ── */
+    .content {
+      padding: 56px 48px 96px;
+      max-width: 760px;
     }
 
-    .work-item:first-child { border-top: 1px solid var(--rule); }
+    section { margin-bottom: 72px; }
 
-    .work-role {
-      font-size: 16px;
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .section-idx {
+      font-size: 12px;
+      color: var(--ink-3);
+    }
+
+    .section-title {
+      font-size: 12px;
       font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--ink);
     }
 
-    .work-org {
-      font-size: 15px;
-      color: var(--ink-2);
-      font-style: italic;
-    }
-
-    .work-date {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 300;
-      color: var(--ink-3);
-      text-align: right;
-      align-self: start;
-      padding-top: 3px;
-      white-space: nowrap;
-    }
-
-    .work-detail {
-      grid-column: 1 / -1;
-      font-size: 13px;
-      color: var(--ink-3);
-      margin-top: 2px;
-      font-family: var(--mono);
-      font-weight: 300;
-      line-height: 1.6;
-    }
-
-    /* ── Project cards ── */
-    .projects-grid { display: grid; gap: 2px; }
-
-    .project-card {
-      background: var(--card-bg);
-      border: 1px solid var(--rule);
-      padding: 24px 28px;
-      cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
-      position: relative;
-    }
-
-    .project-card:hover {
-      border-color: var(--ink-3);
-      background: #fff;
-    }
-
-    .project-card.featured {
-      border-color: var(--accent);
-      padding: 0;
-      overflow: hidden;
-    }
-
-    .project-card.featured::before {
-      content: 'featured';
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 300;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      text-transform: uppercase;
-      position: absolute;
-      top: 16px;
-      right: 20px;
-      z-index: 1;
-    }
-
-    .project-img {
-      width: 100%;
-      height: 240px;
-      object-fit: cover;
-      object-position: center 30%;
+    /* ── Project rows ── */
+    .project-row {
       display: block;
-      filter: grayscale(10%);
-      transition: filter 0.3s;
+      width: 100%;
+      padding: 20px 0;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--rule);
+      border-left: 2px solid transparent;
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.2s, padding-left 0.2s;
     }
 
-    .project-card:hover .project-img { filter: grayscale(0%); }
+    .project-row:first-child { border-top: 1px solid var(--rule); }
 
-    .project-card-body { padding: 24px 28px; }
+    .project-row:hover {
+      border-left-color: var(--accent);
+      padding-left: 16px;
+    }
+
+    .project-row.cur-asv:hover    { cursor: url('cursor-boat.svg') 12 12, pointer; }
+    .project-row.cur-soccer:hover { cursor: url('cursor-soccer.svg') 12 12, pointer; }
+    .project-row.cur-rfid:hover   { cursor: url('cursor-wifi.svg') 12 12, pointer; }
+
+    .project-row-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 6px;
+    }
+
+    .project-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .project-idx {
+      font-size: 11px;
+      color: var(--ink-3);
+    }
 
     .project-title {
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 500;
       color: var(--ink);
-      margin-bottom: 4px;
+    }
+
+    .project-arrow {
+      font-size: 13px;
+      color: var(--ink-3);
+      transition: color 0.2s, transform 0.2s;
+      flex-shrink: 0;
+    }
+
+    .project-row:hover .project-arrow {
+      color: var(--accent);
+      transform: translateX(3px);
     }
 
     .project-sub {
-      font-size: 14px;
+      font-size: 13px;
       color: var(--ink-2);
-      font-style: italic;
       margin-bottom: 10px;
-    }
-
-    .project-desc {
-      font-size: 14px;
-      color: var(--ink-3);
-      line-height: 1.6;
-      margin-bottom: 10px;
+      max-width: 560px;
     }
 
     .project-tags {
       display: flex;
-      gap: 6px;
       flex-wrap: wrap;
-      margin-top: 10px;
-    }
-
-    .tag {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 300;
-      letter-spacing: 0.06em;
+      gap: 4px 0;
+      font-size: 11px;
       color: var(--ink-3);
-      border: 1px solid var(--rule);
-      padding: 2px 8px;
-      border-radius: 2px;
     }
 
-    .project-arrow {
-      position: absolute;
-      bottom: 20px;
-      right: 24px;
-      font-family: var(--mono);
-      font-size: 14px;
+    .project-tags span:not(:last-child)::after {
+      content: '/';
+      margin: 0 8px;
       color: var(--rule);
-      transition: color 0.2s, transform 0.2s;
-    }
-
-    .project-card:hover .project-arrow {
-      color: var(--ink-3);
-      transform: translateX(3px);
     }
 
     /* ── Modal ── */
@@ -281,8 +246,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(26, 24, 20, 0.6);
-      backdrop-filter: blur(4px);
+      background: rgba(10, 10, 10, 0.75);
+      backdrop-filter: blur(3px);
       z-index: 100;
       align-items: center;
       justify-content: center;
@@ -292,19 +257,21 @@
     .modal-overlay.open { display: flex; }
 
     .modal {
-      background: var(--bg);
-      max-width: 680px;
+      background: var(--bg-2);
+      max-width: 640px;
       width: 100%;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 48px;
+      padding: 44px;
       position: relative;
       border: 1px solid var(--rule);
       animation: modalIn 0.2s ease;
     }
 
+    .modal:focus { outline: none; }
+
     @keyframes modalIn {
-      from { opacity: 0; transform: translateY(12px); }
+      from { opacity: 0; transform: translateY(10px); }
       to   { opacity: 1; transform: translateY(0); }
     }
 
@@ -313,104 +280,74 @@
       top: 20px;
       right: 24px;
       font-family: var(--mono);
-      font-size: 13px;
-      font-weight: 300;
+      font-size: 12px;
       color: var(--ink-3);
       background: none;
       border: none;
       cursor: pointer;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
       transition: color 0.2s;
     }
 
-    .modal-close:hover { color: var(--ink); }
+    .modal-close:hover { color: var(--accent); }
 
     .modal-title {
-      font-size: 1.8rem;
-      font-weight: 400;
+      font-size: 1.3rem;
+      font-weight: 600;
       letter-spacing: -0.01em;
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .modal-sub {
-      font-size: 15px;
-      color: var(--ink-2);
-      font-style: italic;
+      font-size: 12px;
+      color: var(--ink-3);
       margin-bottom: 24px;
     }
 
     .modal-body p {
-      font-size: 16px;
+      font-size: 13.5px;
       color: var(--ink-2);
-      line-height: 1.75;
+      line-height: 1.85;
       margin-bottom: 16px;
     }
 
     .modal-body strong { color: var(--ink); font-weight: 500; }
 
-    .modal-stat-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 1px;
-      background: var(--rule);
+    .modal-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      object-position: center 30%;
+      display: block;
+      margin-bottom: 24px;
+      filter: grayscale(15%);
       border: 1px solid var(--rule);
-      margin: 24px 0;
-    }
-
-    .modal-stat {
-      background: var(--card-bg);
-      padding: 16px 18px;
-      text-align: center;
-    }
-
-    .modal-stat-val {
-      font-size: 1.5rem;
-      font-weight: 400;
-      color: var(--ink);
-      line-height: 1;
-      margin-bottom: 4px;
-    }
-
-    .modal-stat-label {
-      font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 300;
-      color: var(--ink-3);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .modal-section-head {
-      font-family: var(--mono);
-      font-size: 11px;
-      font-weight: 300;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-3);
-      margin: 28px 0 10px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--rule);
     }
 
     .modal-tags {
       display: flex;
-      gap: 6px;
       flex-wrap: wrap;
-      margin-top: 24px;
+      gap: 4px 0;
+      font-size: 11px;
+      color: var(--ink-3);
+      margin-top: 20px;
+    }
+
+    .modal-tags span:not(:last-child)::after {
+      content: '/';
+      margin: 0 8px;
+      color: var(--rule);
     }
 
     .modal-link {
-      font-family: var(--mono);
       font-size: 12px;
-      font-weight: 300;
-      letter-spacing: 0.06em;
       color: var(--ink);
       text-decoration: none;
-      border-bottom: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink-3);
       padding-bottom: 2px;
       transition: color 0.2s, border-color 0.2s;
       display: inline-block;
-      margin-top: 28px;
+      margin-top: 24px;
     }
     .modal-link:hover { color: var(--accent); border-color: var(--accent); }
 
@@ -418,17 +355,16 @@
     .skills-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-2);
     }
 
-    .skill-pill {
-      font-family: var(--mono);
-      font-size: 12px;
-      font-weight: 300;
-      color: var(--ink-2);
-      border: 1px solid var(--rule);
-      padding: 4px 12px;
-      border-radius: 2px;
+    .skill-item { padding: 4px 0; }
+
+    .skill-item:not(:last-child)::after {
+      content: '/';
+      margin: 0 12px;
+      color: var(--rule);
     }
 
     /* ── Education ── */
@@ -438,31 +374,30 @@
       align-items: baseline;
       gap: 16px;
       flex-wrap: wrap;
+      padding: 20px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
     }
 
-    .edu-school { font-size: 17px; font-weight: 500; }
-    .edu-deg { font-size: 15px; color: var(--ink-2); font-style: italic; }
+    .edu-school { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .edu-deg { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
 
     .edu-year {
-      font-family: var(--mono);
       font-size: 11px;
       color: var(--ink-3);
       white-space: nowrap;
     }
 
     .edu-detail {
-      font-size: 14px;
+      font-size: 12px;
       color: var(--ink-3);
-      font-family: var(--mono);
-      font-weight: 300;
-      margin-top: 4px;
+      margin-top: 10px;
     }
 
     /* ── Footer ── */
     footer {
       margin-top: 80px;
       padding-top: 24px;
-      border-top: 1px solid var(--rule);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -471,57 +406,67 @@
     }
 
     .footer-name {
-      font-family: var(--mono);
       font-size: 11px;
-      font-weight: 300;
       color: var(--ink-3);
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
     }
 
-    .footer-links { display: flex; gap: 20px; }
+    .footer-links { display: flex; gap: 18px; }
 
     .footer-link {
-      font-family: var(--mono);
       font-size: 11px;
-      font-weight: 300;
       color: var(--ink-3);
       text-decoration: none;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.03em;
       transition: color 0.2s;
     }
 
     .footer-link:hover { color: var(--accent); }
 
-    /* ── Animations ── */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
+    /* ── Focus states ── */
+    a:focus-visible,
+    button:focus-visible,
+    .project-row:focus-visible {
+      outline: 1px solid var(--accent);
+      outline-offset: 3px;
     }
 
-    header                { animation: fadeUp 0.5s ease 0.05s both; }
-    section:nth-child(1)  { animation: fadeUp 0.5s ease 0.15s both; }
-    section:nth-child(2)  { animation: fadeUp 0.5s ease 0.22s both; }
-    section:nth-child(3)  { animation: fadeUp 0.5s ease 0.29s both; }
-    section:nth-child(4)  { animation: fadeUp 0.5s ease 0.36s both; }
-    section:nth-child(5)  { animation: fadeUp 0.5s ease 0.43s both; }
-
     /* ── Responsive ── */
-    @media (max-width: 600px) {
-      .page { padding: 48px 20px 80px; }
-      .modal { padding: 32px 20px; }
-      .work-item { grid-template-columns: 1fr; }
-      .work-date { text-align: left; }
+    @media (max-width: 860px) {
+      .shell { display: block; }
+
+      .sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--rule);
+        padding: 40px 24px;
+      }
+
+      .nav-links {
+        margin-top: 28px;
+        padding-top: 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 20px;
+      }
+
+      .content { padding: 48px 24px 80px; max-width: none; }
+
+      .modal { padding: 32px 22px; }
+
+      .edu-block { flex-direction: column; align-items: flex-start; gap: 4px; }
     }
   </style>
 </head>
 <body>
 
-<div class="page">
+<div class="shell">
 
-  <!-- Header -->
-  <header>
-    <p class="tagline">Engineering · ML · Embedded Systems</p>
-    <h1 class="name">Trusten<br><em>Lehmann-Karp</em></h1>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <p class="tagline">ENGINEERING / ML / EMBEDDED SYSTEMS</p>
+    <h1 class="name">Trusten <span class="accent">Lehmann-Karp</span></h1>
     <p class="bio">
       Engineering @ <a href="https://hmc.edu" target="_blank">HMC</a> '28.
       Applied ML systems and hardware projects — from production soccer analytics pipelines
@@ -533,87 +478,102 @@
       <a class="nav-link" href="https://linkedin.com/in/trustenlk" target="_blank">linkedin</a>
       <a class="nav-link" href="resume.pdf" target="_blank">resume</a>
     </nav>
-  </header>
+  </aside>
 
-  <!-- Projects -->
-  <section>
-    <div class="section-label">projects</div>
-    <div class="projects-grid">
+  <!-- Content -->
+  <main class="content">
 
-      <!-- ASV — Featured -->
-      <div class="project-card featured" onclick="openModal('asv')">
-        <img class="project-img" src="asv_poster.jpg" alt="Trusten presenting the ASV at the E80 poster session" />
-        <div class="project-card-body">
-          <div class="project-title">Autonomous Surface Vehicle</div>
-          <div class="project-sub">Depth-resolved environmental sensing with deployable winch payload</div>
-          <div class="project-tags">
-            <span class="tag">C++ / Teensy</span>
-            <span class="tag">Analog Circuit Design</span>
-            <span class="tag">MATLAB</span>
-            <span class="tag">Ocean Deployment</span>
+    <!-- Projects -->
+    <section>
+      <div class="section-head">
+        <span class="section-idx">01</span>
+        <span class="section-title">Projects</span>
+      </div>
+
+      <button type="button" class="project-row cur-asv" onclick="openModal('asv', this)">
+        <div class="project-row-top">
+          <div class="project-title-group">
+            <span class="project-idx">01</span>
+            <span class="project-title">Autonomous Surface Vehicle</span>
           </div>
           <span class="project-arrow">→</span>
         </div>
-      </div>
-
-      <!-- Soccer Analytics -->
-      <div class="project-card" onclick="openModal('soccer')">
-        <div class="project-title">Soccer Analytics Pipeline</div>
-        <div class="project-sub">Production ML models for professional tracking data</div>
-        <div class="project-desc">End-to-end spatiotemporal feature engineering and model evaluation on live MLS and NCAA event data.</div>
+        <div class="project-sub">Depth-resolved environmental sensing with deployable winch payload</div>
         <div class="project-tags">
-          <span class="tag">Python</span>
-          <span class="tag">XGBoost</span>
-          <span class="tag">Spatiotemporal ML</span>
-          <span class="tag">MLS / NCAA</span>
+          <span>C++ / Teensy</span>
+          <span>Analog Circuit Design</span>
+          <span>MATLAB</span>
+          <span>Ocean Deployment</span>
         </div>
-        <span class="project-arrow">→</span>
-      </div>
+      </button>
 
-      <!-- RFID Message Box -->
-      <div class="project-card" onclick="openModal('rfid')">
-        <div class="project-title">WiFi Message Display</div>
-        <div class="project-sub">IoT physical inbox — lights on message, reveals on NFC tap</div>
-        <div class="project-desc">ESP32-based device that receives messages over MQTT and displays them on an OLED when an NFC fob is tapped.</div>
+      <button type="button" class="project-row cur-soccer" onclick="openModal('soccer', this)">
+        <div class="project-row-top">
+          <div class="project-title-group">
+            <span class="project-idx">02</span>
+            <span class="project-title">Soccer Analytics Pipeline</span>
+          </div>
+          <span class="project-arrow">→</span>
+        </div>
+        <div class="project-sub">Production ML models for professional tracking data — end-to-end spatiotemporal feature engineering and model evaluation on live MLS and NCAA event data.</div>
         <div class="project-tags">
-          <span class="tag">ESP32</span>
-          <span class="tag">C++ / Arduino</span>
-          <span class="tag">MQTT</span>
-          <span class="tag">RFID / NFC</span>
+          <span>Python</span>
+          <span>XGBoost</span>
+          <span>Spatiotemporal ML</span>
+          <span>MLS / NCAA</span>
         </div>
-        <span class="project-arrow">→</span>
+      </button>
+
+      <button type="button" class="project-row cur-rfid" onclick="openModal('rfid', this)">
+        <div class="project-row-top">
+          <div class="project-title-group">
+            <span class="project-idx">03</span>
+            <span class="project-title">WiFi Message Display</span>
+          </div>
+          <span class="project-arrow">→</span>
+        </div>
+        <div class="project-sub">IoT physical inbox — ESP32-based device that receives messages over MQTT and displays them on an OLED when an NFC fob is tapped.</div>
+        <div class="project-tags">
+          <span>ESP32</span>
+          <span>C++ / Arduino</span>
+          <span>MQTT</span>
+          <span>RFID / NFC</span>
+        </div>
+      </button>
+    </section>
+
+    <!-- Skills -->
+    <section>
+      <div class="section-head">
+        <span class="section-idx">02</span>
+        <span class="section-title">Skills</span>
       </div>
+      <div class="skills-list">
+        <span class="skill-item">Python</span>
+        <span class="skill-item">C / C++</span>
+        <span class="skill-item">MATLAB</span>
+        <span class="skill-item">Java</span>
+        <span class="skill-item">XGBoost</span>
+        <span class="skill-item">scikit-learn</span>
+        <span class="skill-item">PyTorch</span>
+        <span class="skill-item">HuggingFace</span>
+        <span class="skill-item">Pandas / NumPy</span>
+        <span class="skill-item">FastAPI</span>
+        <span class="skill-item">Next.js</span>
+        <span class="skill-item">ESP32 / Arduino</span>
+        <span class="skill-item">Embedded Systems</span>
+        <span class="skill-item">Analog Circuit Design</span>
+        <span class="skill-item">Git</span>
+        <span class="skill-item">SQL</span>
+      </div>
+    </section>
 
-    </div>
-  </section>
-
-  <!-- Skills -->
-  <section>
-    <div class="section-label">skills</div>
-    <div class="skills-list">
-      <span class="skill-pill">Python</span>
-      <span class="skill-pill">C / C++</span>
-      <span class="skill-pill">MATLAB</span>
-      <span class="skill-pill">Java</span>
-      <span class="skill-pill">XGBoost</span>
-      <span class="skill-pill">scikit-learn</span>
-      <span class="skill-pill">PyTorch</span>
-      <span class="skill-pill">HuggingFace</span>
-      <span class="skill-pill">Pandas / NumPy</span>
-      <span class="skill-pill">FastAPI</span>
-      <span class="skill-pill">Next.js</span>
-      <span class="skill-pill">ESP32 / Arduino</span>
-      <span class="skill-pill">Embedded Systems</span>
-      <span class="skill-pill">Analog Circuit Design</span>
-      <span class="skill-pill">Git</span>
-      <span class="skill-pill">SQL</span>
-    </div>
-  </section>
-
-  <!-- Education -->
-  <section>
-    <div class="section-label">education</div>
-    <div>
+    <!-- Education -->
+    <section>
+      <div class="section-head">
+        <span class="section-idx">03</span>
+        <span class="section-title">Education</span>
+      </div>
       <div class="edu-block">
         <div>
           <div class="edu-school">Harvey Mudd College</div>
@@ -622,24 +582,25 @@
         <div class="edu-year">2024 – 2028</div>
       </div>
       <div class="edu-detail">Dean's List &nbsp;·&nbsp; NCAA DIII Soccer</div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Footer -->
-  <footer>
-    <span class="footer-name">Trusten Lehmann-Karp · HMC '28</span>
-    <div class="footer-links">
-      <a class="footer-link" href="mailto:tlehmannkarp@g.hmc.edu">email</a>
-      <a class="footer-link" href="https://github.com/trusten5" target="_blank">github</a>
-      <a class="footer-link" href="https://linkedin.com/in/trustenlk" target="_blank">linkedin</a>
-    </div>
-  </footer>
+    <!-- Footer -->
+    <footer>
+      <span class="footer-name">Trusten Lehmann-Karp · HMC '28</span>
+      <div class="footer-links">
+        <a class="footer-link" href="mailto:tlehmannkarp@g.hmc.edu">email</a>
+        <a class="footer-link" href="https://github.com/trusten5" target="_blank">github</a>
+        <a class="footer-link" href="https://linkedin.com/in/trustenlk" target="_blank">linkedin</a>
+      </div>
+    </footer>
+
+  </main>
 
 </div>
 
 <!-- Modals -->
 <div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
-  <div class="modal" id="modal-box">
+  <div class="modal" id="modal-box" role="dialog" aria-modal="true" aria-label="Project details" tabindex="-1">
     <button class="modal-close" onclick="closeModal()">close ✕</button>
     <div id="modal-content"></div>
   </div>
@@ -651,6 +612,7 @@ const projects = {
   asv: `
     <h2 class="modal-title">Autonomous Surface Vehicle</h2>
     <p class="modal-sub">E80: Experimental Engineering — Harvey Mudd College, May 2025</p>
+    <img class="modal-img" src="asv_poster.jpg" alt="Trusten presenting the ASV at the E80 poster session" />
     <div class="modal-body">
       <p>
         Built a fully autonomous surface vehicle that deploys a sensor payload via a motorized winch
@@ -659,16 +621,14 @@ const projects = {
         Three analog sensor circuits designed from scratch.
       </p>
       <div class="modal-tags">
-        <span class="tag">C++ / Teensy 4.0</span>
-        <span class="tag">Op-Amp Circuit Design</span>
-        <span class="tag">MATLAB</span>
-        <span class="tag">Autonomous Navigation</span>
-        <span class="tag">3D Printed Payload</span>
-        <span class="tag">Ocean Deployment</span>
+        <span>C++ / Teensy 4.0</span>
+        <span>Op-Amp Circuit Design</span>
+        <span>MATLAB</span>
+        <span>Autonomous Navigation</span>
+        <span>3D Printed Payload</span>
+        <span>Ocean Deployment</span>
       </div>
-      <div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--rule);">
-        <a class="modal-link" href="E80_Final_Report.pdf" target="_blank">read the full report →</a>
-      </div>
+      <a class="modal-link" href="E80_Final_Report.pdf" target="_blank">read the full report →</a>
     </div>
   `,
 
@@ -681,15 +641,15 @@ const projects = {
         Work spans spatiotemporal feature engineering, model evaluation, and pipeline infrastructure
         bridging raw data with match film for coaching workflows. Promoted from intern to ML Engineer.
       </p>
-      <p style="font-size: 13px; color: var(--ink-3); font-family: var(--mono); font-weight: 300;">
+      <p style="font-size: 12px; color: var(--ink-3);">
         Code is proprietary. Details available on request.
       </p>
       <div class="modal-tags">
-        <span class="tag">Python</span>
-        <span class="tag">XGBoost</span>
-        <span class="tag">Spatiotemporal Features</span>
-        <span class="tag">Pandas / NumPy</span>
-        <span class="tag">scikit-learn</span>
+        <span>Python</span>
+        <span>XGBoost</span>
+        <span>Spatiotemporal Features</span>
+        <span>Pandas / NumPy</span>
+        <span>scikit-learn</span>
       </div>
     </div>
   `,
@@ -704,32 +664,58 @@ const projects = {
         Also rotates through a live weather display, dual-timezone clock, and pixel-art animations.
       </p>
       <div class="modal-tags">
-        <span class="tag">ESP32</span>
-        <span class="tag">RFID-RC522</span>
-        <span class="tag">C++ / Arduino</span>
-        <span class="tag">MQTT / Adafruit IO</span>
-        <span class="tag">SSD1306 OLED</span>
-        <span class="tag">NeoPixel</span>
+        <span>ESP32</span>
+        <span>RFID-RC522</span>
+        <span>C++ / Arduino</span>
+        <span>MQTT / Adafruit IO</span>
+        <span>SSD1306 OLED</span>
+        <span>NeoPixel</span>
       </div>
       <a class="modal-link" href="https://github.com/trusten5/esp32-wifi-message-display" target="_blank">view on github →</a>
     </div>
   `,
 };
 
-function openModal(id) {
+let lastFocused = null;
+
+function openModal(id, trigger) {
+  lastFocused = trigger || document.activeElement;
   document.getElementById('modal-content').innerHTML = projects[id] || '';
   document.getElementById('modal-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
+  document.getElementById('modal-box').focus();
 }
 
 function closeModal(e) {
   if (e && e.target !== document.getElementById('modal-overlay') && !e.target.classList.contains('modal-close')) return;
   document.getElementById('modal-overlay').classList.remove('open');
   document.body.style.overflow = '';
+  if (lastFocused) lastFocused.focus();
 }
 
 document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') closeModal({ target: document.getElementById('modal-overlay') });
+  const overlay = document.getElementById('modal-overlay');
+  if (!overlay.classList.contains('open')) return;
+
+  if (e.key === 'Escape') {
+    closeModal({ target: overlay });
+    return;
+  }
+
+  if (e.key === 'Tab') {
+    const modal = document.getElementById('modal-box');
+    const focusable = modal.querySelectorAll('a[href], button');
+    if (!focusable.length) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
 });
 </script>
 
