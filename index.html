@@ -427,15 +427,55 @@
 
     .mini-icon.spin svg { animation: mini-spin 3.2s linear infinite; }
     .mini-icon.pulse svg { animation: mini-pulse 1.8s ease-in-out infinite; }
+    .mini-icon.bob svg { animation: mini-bob 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
+
+    .mini-icon.wifi-pulse svg path:nth-of-type(1) { animation: mini-wifi 1.8s ease-in-out infinite; }
+    .mini-icon.wifi-pulse svg path:nth-of-type(2) { animation: mini-wifi 1.8s ease-in-out infinite 0.25s; }
+    .mini-icon.wifi-pulse svg path:nth-of-type(3) { animation: mini-wifi 1.8s ease-in-out infinite 0.5s; }
 
     @keyframes mini-spin { to { transform: rotate(360deg); } }
     @keyframes mini-pulse {
       0%, 100% { opacity: 0.55; transform: scale(0.9); }
       50%      { opacity: 1;    transform: scale(1.1); }
     }
+    @keyframes mini-bob {
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50%      { transform: translateY(-1.5px) rotate(5deg); }
+    }
+    @keyframes mini-wifi {
+      0%, 100% { opacity: 0.25; }
+      50%      { opacity: 1; }
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-left: 7px;
+      vertical-align: 1px;
+      animation: mini-pulse 1.8s ease-in-out infinite;
+    }
+
+    .blink-cursor {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 600;
+      animation: mini-blink 1s steps(1) infinite;
+    }
+    @keyframes mini-blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      .mini-icon.spin svg, .mini-icon.pulse svg { animation: none; }
+      .mini-icon.spin svg,
+      .mini-icon.pulse svg,
+      .mini-icon.bob svg,
+      .mini-icon.wifi-pulse svg path,
+      .status-dot,
+      .blink-cursor { animation: none; }
     }
 
     /* ── Footer ── */
@@ -517,7 +557,7 @@
       to embedded IoT devices.
     </p>
     <nav class="nav-links">
-      <a class="nav-link" href="mailto:tlehmannkarp@g.hmc.edu">email</a>
+      <a class="nav-link" href="mailto:tlehmannkarp@g.hmc.edu">email<span class="status-dot" aria-hidden="true"></span></a>
       <a class="nav-link" href="https://github.com/trusten5" target="_blank">github</a>
       <a class="nav-link" href="https://linkedin.com/in/trustenlk" target="_blank">linkedin</a>
       <a class="nav-link" href="resume.pdf" target="_blank">resume</a>
@@ -547,7 +587,11 @@
           <span>C++ / Teensy</span>
           <span>Analog Circuit Design</span>
           <span>MATLAB</span>
-          <span>Ocean Deployment</span>
+          <span>Ocean Deployment <span class="mini-icon bob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
+            <line x1="12" y1="3" x2="12" y2="14" stroke="#5fd4a0" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M12 4 L18 13 L12 13 Z" fill="#5fd4a0"/>
+            <path d="M4 14 L20 14 L17 19 Q12 21 7 19 Z" stroke="#5fd4a0" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
+          </svg></span></span>
         </div>
       </button>
 
@@ -597,7 +641,12 @@
         <div class="project-tags">
           <span>ESP32</span>
           <span>C++ / Arduino</span>
-          <span>MQTT</span>
+          <span>MQTT <span class="mini-icon wifi-pulse" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
+            <path d="M2 7.5a14 14 0 0 1 20 0" stroke="#5fd4a0" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M5.5 11.5a9 9 0 0 1 13 0" stroke="#5fd4a0" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M9 15.5a4.2 4.2 0 0 1 6 0" stroke="#5fd4a0" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="12" cy="19" r="1.5" fill="#5fd4a0"/>
+          </svg></span></span>
           <span>RFID / NFC</span>
         </div>
       </button>
@@ -757,7 +806,7 @@ const projects = {
 
   homelab: `
     <h2 class="modal-title">Home Lab Automation Stack</h2>
-    <p class="modal-sub">Docker Compose · Ollama · Caddy · FastAPI · WhatsApp</p>
+    <p class="modal-sub">Docker Compose · Ollama · Caddy · FastAPI · WhatsApp<span class="blink-cursor" aria-hidden="true">_</span></p>
     <a class="modal-link" href="https://github.com/trusten5/home-lab" target="_blank">view on github →</a>
     <img class="modal-img" src="homelab_architecture.svg" alt="Architecture diagram: WhatsApp routes into a FastAPI bridge, which reaches into a LAN-only Docker network fronted by Caddy, with Ollama running as a separate host process" />
     <div class="modal-body">
