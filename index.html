@@ -721,14 +721,16 @@ const projects = {
       <p>
         Ten Docker services on one home-network host: chat UIs for local models (Open WebUI,
         LibreChat) alongside a personal knowledge base (AnythingLLM), OCR document search
-        (Paperless-ngx), private metasearch (SearXNG), and a monitoring stack (Uptime Kuma,
-        ntfy, Portainer) — all fronted by Caddy as a single reverse proxy. Ollama runs directly
+        (Paperless-ngx), private metasearch (SearXNG), a container-stats dashboard (Homepage),
+        and a monitoring stack (Uptime Kuma, ntfy, Portainer) — all fronted by Caddy as a single
+        reverse proxy. Ollama runs directly
         on the host, serving <strong>deepseek-r1:8b</strong> for chat and <strong>qwen2.5vl:7b</strong>
         for OCR to every container that needs inference.
       </p>
       <p>
         Everything sits on one Docker network behind Caddy, which maps clean <code>*.home</code>
-        hostnames to each container instead of remembering port numbers. Ollama lives outside
+        hostnames to each container — including <code>console.home</code> for lab-console's own
+        web dashboard — instead of remembering port numbers. Ollama lives outside
         Docker on the host itself — containers reach it through <code>host.docker.internal</code>
         rather than over the network. None of it leaves the LAN: no port forwarding, no public
         DNS, no tunnel. The <code>*.home</code> addresses only resolve on my own machine, via
