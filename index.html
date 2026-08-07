@@ -668,11 +668,11 @@
           </div>
           <span class="project-arrow">→</span>
         </div>
-        <div class="project-sub">Unattended AI content pipeline — drafts and renders data-grounded marketing slideshows twice daily, with cost-aware LLM routing and zero third-party infra.</div>
+        <div class="project-sub">Fully unattended AI pipeline — drafts, renders, and posts data-grounded video content to TikTok on a schedule, with cost-aware LLM routing and zero third-party infra.</div>
         <div class="project-tags">
           <span>TypeScript</span>
           <span>Claude API</span>
-          <span>LLM Routing</span>
+          <span>TikTok Auto-Posting</span>
           <span>launchd Automation</span>
         </div>
       </button>
@@ -973,32 +973,36 @@ const projects = {
 
   ghostpost: `
     <h2 class="modal-title">GhostPost</h2>
-    <p class="modal-sub">TypeScript · Claude API · OpenRouter · launchd</p>
+    <p class="modal-sub">TypeScript · Claude API · OpenRouter · ffmpeg · launchd</p>
     <a class="modal-link" href="https://github.com/trusten5/ghostpost" target="_blank" rel="noopener noreferrer">view on github →</a>
     <div class="modal-body">
       <p>
-        A small, opinionated content-automation pipeline that runs twice daily, unattended,
-        drafting and rendering slideshow marketing posts for a faceless TikTok/Pinterest account.
-        Every post is grounded in real hiring data pulled live from a production database, and
-        cross-run memory keeps it from repeating a hook or tactic it's already used.
+        An AI content pipeline that drafts, renders, and posts slideshow-style videos to a
+        faceless TikTok account five times a day, unattended. Every post is grounded in real data
+        pulled live from a production database, and cross-run memory keeps it from reusing a hook
+        or tactic it's already tried. Slides render as static images first, then get encoded into
+        a silent vertical video via <code>ffmpeg</code> for TikTok's upload requirements.
       </p>
       <p>
-        LLM calls route through OpenRouter first to spend down free credit, falling back to a
-        direct Anthropic call when needed, with a daily research step powered by Anthropic's
-        native <code>web_search</code> tool for grounding beyond the database. A human-review
-        checkpoint sits before anything goes out.
+        A daily generate → render → post cycle takes over automatically once a manually-built
+        backlog of posts runs out, so the pipeline transitions itself from burst-mode to steady
+        daily output with no manual flag-flipping. LLM calls route through OpenRouter first to
+        spend down free credit before falling back to a direct Anthropic call, and a separate
+        research step uses Anthropic's native <code>web_search</code> tool to surface real, timely
+        source material beyond what's in the database.
       </p>
       <p>
-        Delivery runs end to end on launchd scheduling and AppleScript/Mail.app scripting — no
-        third-party email infrastructure, just the machine doing its job twice a day unattended.
+        Nothing runs through a third-party email service or a review dashboard — the whole cycle
+        is silent by design; the only signal something broke is a failure alert scripted directly
+        through Mail.app via AppleScript.
       </p>
       <div class="modal-tags">
         <span>TypeScript</span>
         <span>Claude API</span>
         <span>OpenRouter Routing</span>
-        <span>web_search Tool</span>
+        <span>TikTok Auto-Posting</span>
+        <span>ffmpeg</span>
         <span>launchd</span>
-        <span>AppleScript / Mail.app</span>
       </div>
     </div>
   `,
