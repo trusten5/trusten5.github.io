@@ -13,14 +13,14 @@
   <meta property="og:url" content="https://trusten5.github.io/" />
   <meta property="og:title" content="Trusten Lehmann-Karp" />
   <meta property="og:description" content="Engineering @ HMC '28. Applied ML systems and hardware projects, from production soccer analytics pipelines to embedded IoT devices." />
-  <meta property="og:image" content="https://trusten5.github.io/asv_poster.jpg" />
-  <meta property="og:image:width" content="900" />
-  <meta property="og:image:height" content="1200" />
+  <meta property="og:image" content="https://trusten5.github.io/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Trusten Lehmann-Karp" />
   <meta name="twitter:description" content="Engineering @ HMC '28. Applied ML systems and hardware projects, from production soccer analytics pipelines to embedded IoT devices." />
-  <meta name="twitter:image" content="https://trusten5.github.io/asv_poster.jpg" />
+  <meta name="twitter:image" content="https://trusten5.github.io/og-image.png" />
 
   <script type="application/ld+json">
   {
@@ -580,16 +580,16 @@
     <p class="tagline">ENGINEERING / ML / EMBEDDED SYSTEMS</p>
     <h1 class="name">Trusten <span class="accent">Lehmann-Karp</span></h1>
     <p class="bio">
-      Engineering @ <a href="https://hmc.edu" target="_blank">HMC</a> '28.
+      Engineering @ <a href="https://hmc.edu" target="_blank" rel="noopener noreferrer">HMC</a> '28.
       Applied ML systems and hardware projects — from production soccer analytics pipelines
       to embedded IoT devices.
     </p>
     <nav class="nav-links">
       <a class="nav-link" href="mailto:tlehmannkarp@g.hmc.edu">email<span class="status-dot" aria-hidden="true"></span></a>
-      <a class="nav-link" href="https://github.com/trusten5" target="_blank">github</a>
-      <a class="nav-link" href="https://linkedin.com/in/trustenlk" target="_blank">linkedin</a>
-      <a class="nav-link" href="resume-ai-ml.pdf" target="_blank">resume (ai/ml)</a>
-      <a class="nav-link" href="resume-hardware.pdf" target="_blank">resume (hardware)</a>
+      <a class="nav-link" href="https://github.com/trusten5" target="_blank" rel="noopener noreferrer">github</a>
+      <a class="nav-link" href="https://linkedin.com/in/trustenlk" target="_blank" rel="noopener noreferrer">linkedin</a>
+      <a class="nav-link" href="resume-ai-ml.pdf" target="_blank" rel="noopener noreferrer">resume (ai/ml)</a>
+      <a class="nav-link" href="resume-hardware.pdf" target="_blank" rel="noopener noreferrer">resume (hardware)</a>
     </nav>
   </aside>
 
@@ -748,10 +748,15 @@
         <span class="section-idx">04</span>
         <span class="section-title">Activity</span>
       </div>
-      <a class="github-graph-link" href="https://github.com/trusten5" target="_blank">
-        <img src="https://ghchart.rshah.org/5fd4a0/trusten5" alt="Trusten's GitHub contribution graph" loading="lazy" />
+      <a class="github-graph-link" id="github-graph-link" href="https://github.com/trusten5" target="_blank" rel="noopener noreferrer">
+        <img src="https://ghchart.rshah.org/5fd4a0/trusten5" alt="Trusten's GitHub contribution graph" loading="lazy"
+             onerror="this.closest('a').style.display='none'; document.getElementById('github-graph-caption').style.display='none'; document.getElementById('github-graph-fallback').style.display='block';" />
       </a>
-      <p class="github-graph-caption">commit activity, live from GitHub</p>
+      <p class="github-graph-caption" id="github-graph-fallback" style="display:none;">
+        graph unavailable right now — see commit activity directly on
+        <a href="https://github.com/trusten5" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">github.com/trusten5</a>
+      </p>
+      <p class="github-graph-caption" id="github-graph-caption">commit activity, live from GitHub</p>
     </section>
 
     <!-- Footer -->
@@ -759,8 +764,8 @@
       <span class="footer-name">Trusten Lehmann-Karp · HMC '28</span>
       <div class="footer-links">
         <a class="footer-link" href="mailto:tlehmannkarp@g.hmc.edu">email</a>
-        <a class="footer-link" href="https://github.com/trusten5" target="_blank">github</a>
-        <a class="footer-link" href="https://linkedin.com/in/trustenlk" target="_blank">linkedin</a>
+        <a class="footer-link" href="https://github.com/trusten5" target="_blank" rel="noopener noreferrer">github</a>
+        <a class="footer-link" href="https://linkedin.com/in/trustenlk" target="_blank" rel="noopener noreferrer">linkedin</a>
       </div>
     </footer>
 
@@ -782,7 +787,7 @@ const projects = {
   asv: `
     <h2 class="modal-title">Autonomous Surface Vehicle</h2>
     <p class="modal-sub">E80: Experimental Engineering — Harvey Mudd College, May 2025</p>
-    <a class="modal-link" href="E80_Final_Report.pdf" target="_blank">read the full report →</a>
+    <a class="modal-link" href="E80_Final_Report.pdf" target="_blank" rel="noopener noreferrer">read the full report →</a>
     <img class="modal-img" src="asv_poster.jpg" alt="Trusten presenting the ASV at the E80 poster session" />
     <div class="modal-body">
       <p>
@@ -827,7 +832,7 @@ const projects = {
   rfid: `
     <h2 class="modal-title">WiFi Message Display</h2>
     <p class="modal-sub">ESP32 · MQTT · RFID-RC522 · SSD1306 OLED</p>
-    <a class="modal-link" href="https://github.com/trusten5/esp32-wifi-message-display" target="_blank">view on github →</a>
+    <a class="modal-link" href="https://github.com/trusten5/esp32-wifi-message-display" target="_blank" rel="noopener noreferrer">view on github →</a>
     <div class="modal-body">
       <p>
         WiFi-connected physical message display built on an ESP32. An LED ring lights up when
@@ -848,7 +853,7 @@ const projects = {
   homelab: `
     <h2 class="modal-title">Home Lab Automation Stack</h2>
     <p class="modal-sub">Docker Compose · Ollama · Caddy · FastAPI · WhatsApp<span class="blink-cursor" aria-hidden="true">_</span></p>
-    <a class="modal-link" href="https://github.com/trusten5/home-lab" target="_blank">view on github →</a>
+    <a class="modal-link" href="https://github.com/trusten5/home-lab" target="_blank" rel="noopener noreferrer">view on github →</a>
     <img class="modal-img" src="homelab_architecture.svg" alt="Architecture diagram: WhatsApp routes into a FastAPI bridge, which reaches into a LAN-only Docker network fronted by Caddy, with Ollama running as a separate host process" />
     <div class="modal-body">
       <p>
