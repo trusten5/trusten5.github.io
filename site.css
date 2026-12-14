@@ -198,22 +198,23 @@ body.on-board { background: var(--board); min-height: 100vh; }
 .feature {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
-  gap: 20px 40px;
+  grid-template-columns: minmax(0, 3.6fr) minmax(0, 4.4fr) minmax(0, 2.4fr);
+  gap: 20px 36px;
   align-items: start;
   padding: 32px 0;
   border-bottom: 1px solid var(--rule);
 }
 .feature:first-of-type { border-top: 1px solid var(--rule); }
 .feature-img {
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 9;
   object-fit: cover;
   width: 100%;
   background: var(--surface);
   border: 1px solid var(--rule);
 }
 .feature-img.diagram { object-fit: contain; padding: 12px; }
-.feature.feature-text { grid-template-columns: minmax(0, 38em); }
+.feature.feature-text > div { grid-column: 1 / 3; }
+.feature.feature-text .feature-what { max-width: 62ch; }
 .feature h2 {
   font-size: 21px;
   font-weight: 600;
@@ -225,17 +226,29 @@ body.on-board { background: var(--board); min-height: 100vh; }
 .feature h2 a::after { content: ''; position: absolute; inset: 0; } /* whole entry clickable */
 .feature:hover h2 a { text-decoration: underline; text-decoration-thickness: 2px; }
 .feature-what { margin-top: 8px; font-size: 15.5px; }
-.feature .spec { margin-top: 16px; }
+.spec-col {
+  list-style: none;
+  border-left: 1px solid var(--rule);
+  padding-left: 20px;
+  line-height: 1.5;
+}
+.spec-col li + li { margin-top: 10px; }
 .feature .spec, .project-head .spec { color: var(--accent); }
 .feature-meta { margin-top: 12px; color: var(--ink-muted); font-size: 14px; }
 
-/* ── Experience and more work (ruled lists) ── */
-.experience, .more { padding: 72px 0 0; }
+/* ── Experience and more work: side by side, ruled lists ── */
+.lower {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  gap: 0 56px;
+  align-items: start;
+  padding-top: 72px;
+}
 .experience > h2, .more h2, .section-label { font-size: 15px; font-weight: 600; margin-bottom: 12px; }
 .experience-list { list-style: none; border-top: 1px solid var(--rule); }
 .experience-row {
   display: grid;
-  grid-template-columns: 7em minmax(0, 1fr);
+  grid-template-columns: 6.5em minmax(0, 1fr);
   gap: 8px 24px;
   padding: 16px 0;
   border-bottom: 1px solid var(--rule);
@@ -248,12 +261,13 @@ body.on-board { background: var(--board); min-height: 100vh; }
 .row {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 15em) minmax(0, 1fr) auto;
-  gap: 4px 24px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
   align-items: baseline;
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--rule);
 }
+.row-what { grid-column: 1 / -1; grid-row: 2; }
 .row-title { font-weight: 600; color: var(--ink); text-decoration: none; }
 a.row-title::after { content: ''; position: absolute; inset: 0; }
 .row:hover a.row-title { text-decoration: underline; }
@@ -527,15 +541,27 @@ figure figcaption { margin-top: 8px; font-size: 13.5px; color: var(--ink-muted);
 .about-prose p + p { margin-top: 14px; }
 
 /* ── Responsive ── */
+@media (max-width: 1000px) {
+  .feature { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); grid-template-rows: auto 1fr; row-gap: 12px; }
+  .feature-img { grid-row: span 2; }
+  .spec-col { grid-column: 2; border-left: 0; padding-left: 0; margin-top: -4px; }
+  .spec-col li + li { margin-top: 4px; }
+  .feature.feature-text > div { grid-column: 1 / -1; }
+  .feature.feature-text .spec-col { grid-column: 1 / -1; }
+}
 @media (max-width: 760px) {
   .site-head { padding-top: 28px; }
   .intro { padding: 36px 0 44px; }
   .intro.has-map { grid-template-columns: minmax(0, 1fr); }
-  .board-map { max-width: 440px; }
+  .board-map { display: none; } /* the project list right below covers it */
   .trace { margin-top: 24px; }
-  .feature { grid-template-columns: minmax(0, 1fr); padding: 24px 0 28px; }
-  .row { grid-template-columns: minmax(0, 1fr) auto; }
-  .row-what { grid-column: 1 / -1; grid-row: 2; }
+  .feature { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; padding: 24px 0 28px; }
+  .feature-img { grid-row: auto; }
+  .feature.feature-text > div { grid-column: auto; }
+  .lower { grid-template-columns: minmax(0, 1fr); padding-top: 56px; }
+  .more { padding-top: 48px; }
+  .spec-col, .feature.feature-text .spec-col { grid-column: auto; margin-top: 0; }
+  .spec-col li + li { margin-top: 4px; }
   .experience-row { grid-template-columns: minmax(0, 1fr); }
   .about-hero { grid-template-columns: minmax(0, 1fr); padding-top: 44px; }
   .pitch { min-height: 0; aspect-ratio: 3 / 2; }
