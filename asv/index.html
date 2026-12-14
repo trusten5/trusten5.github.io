@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autonomous surface vehicle · Trusten Lehmann-Karp</title>
+  <meta name="description" content="An autonomous boat that lowers a sensor payload on a winch to measure light and depth. Deployed at Dana Point: α = 0.855 m⁻¹, R² = 0.963." />
+  <link rel="canonical" href="https://trustenlk.dev/asv/" />
+  <meta name="theme-color" content="#0f4a37" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:title" content="Autonomous surface vehicle · Trusten Lehmann-Karp" />
+  <meta property="og:description" content="Winch-payload ASV deployed at Dana Point. α = 0.855 m⁻¹, R² = 0.963." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://trustenlk.dev/asv/" />
+  <meta property="og:image" content="https://trustenlk.dev/img/asv/dana-point.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Autonomous surface vehicle · Trusten Lehmann-Karp" />
+  <meta name="twitter:description" content="Winch-payload ASV deployed at Dana Point. α = 0.855 m⁻¹, R² = 0.963." />
+  <meta name="twitter:image" content="https://trustenlk.dev/img/asv/dana-point.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../site.css" />
+  <script data-goatcounter="https://tman5.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<div class="band">
+<div class="wrap page">
+
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../">Trusten Lehmann-Karp</a> / Autonomous surface vehicle</nav>
+
+    <header class="project-head">
+      <h1>Autonomous surface vehicle</h1>
+      <p class="standfirst">A low-cost boat that drives out, lowers a sensor payload on a winch, and logs light, temperature and depth. We deployed it in the ocean at Dana Point.</p>
+      <p class="spec">α = 0.855 m⁻¹<span class="sep">·</span>R² = 0.963<span class="sep">·</span>10 Hz logging<span class="sep">·</span>3 analog sensor circuits</p>
+    </header>
+</div>
+</div>
+<div class="wrap page">
+
+
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Analog sensor circuits, embedded integration, field testing and data analysis</dd></div>
+      <div><dt>Course</dt><dd>E80: Experimental Engineering, Harvey Mudd College</dd></div>
+      <div><dt>Team</dt><dd>4 people, Team 15</dd></div>
+      <div><dt>When</dt><dd>Spring 2025, Harvey Mudd</dd></div>
+      <div><dt>Built with</dt><dd>Teensy 4.0, C++, MCP602 op-amps, MATLAB</dd></div>
+      <div><dt>Links</dt><dd><a href="../E80_Final_Report.pdf">Full report (PDF)</a></dd></div>
+    </dl>
+
+    <figure class="hero">
+      <img src="../img/asv/dana-point.jpg" width="1250" height="695"
+           alt="The vehicle floating at Dana Point: PVC frame, orange pool-noodle floats, a winch spool and a sealed black electronics box" />
+      <figcaption>Deployed at Dana Point. The payload hangs below the frame on fishing line from the winch spool.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>The problem</h2>
+      <p>Light and temperature at depth say a lot about a coastal ecosystem, but measuring them usually takes research-grade instruments and a proper vessel. We wanted to know if a cheap boat with a winch payload could collect usable depth-resolved data in real ocean conditions, not just in a pool.</p>
+
+      <h2>What we built</h2>
+      <p>A Teensy 4.0 runs a preprogrammed mission: drive forward for 10 seconds, then lower the payload in 3-second steps with a 5-second hold at each depth, then bring it back up. It logs three analog sensors at 10 Hz to an SD card, which we processed in MATLAB after recovery.</p>
+      <figure class="fig">
+        <img src="../img/asv/system-architecture.png" width="960" height="664" loading="lazy"
+             alt="System diagram: the Teensy controls the vehicle motors and the winch motor, and reads three analog sensors on the deployable payload: solar panel, thermistor and pressure sensor" />
+        <figcaption>The Teensy drives both motors and reads every sensor.</figcaption>
+      </figure>
+      <p>The payload is a 3D-printed case around a clear cup that holds all three sensors at the same depth: a solar panel for light, an NTC thermistor for temperature, and a tube running up to an MPX5700 pressure sensor for depth. The frame is PVC on pool-noodle floats, which keeps the electronics box well above the waterline.</p>
+      <div class="fig-pair">
+        <figure>
+          <img src="../img/asv/payload.jpg" width="935" height="975" loading="lazy"
+               alt="The sensor payload: an orange 3D-printed case around a clear cup, with the solar panel inside, the thermistor on the outside wall and the pressure tubing at the bottom" />
+          <figcaption>The payload, with all three sensors at one depth.</figcaption>
+        </figure>
+        <figure>
+          <img src="../img/asv/frame-diagram.png" width="956" height="472" loading="lazy"
+               alt="CAD render of the frame: PVC pipes, pool-noodle floats, the electronics box and the winch motor" />
+          <figcaption>Frame layout: PVC, floats, electronics box and winch.</figcaption>
+        </figure>
+      </div>
+
+      <h2>Sensor circuits</h2>
+      <p>Every signal had to land inside the Teensy's 0–3.3 V ADC range with enough swing to see real trends. The solar panel already did, so it connects directly. The other two did not:</p>
+      <ul>
+        <li><strong>Pressure.</strong> Over 0–4 m of seawater the MPX5700 only swings from <span class="num">0.817</span> to <span class="num">1.077 V</span>. A buffer and an inverting amplifier with a gain of <span class="num">−11.5</span> against a 1 V reference stretch that to <span class="num">0.11–3.10 V</span>.</li>
+        <li><strong>Temperature.</strong> The thermistor divider moves only <span class="num">3.10 → 2.77 V</span> across 10–20 °C. A buffer and an inverting offset amplifier map it to <span class="num">0.60–2.08 V</span>. Calibrated in seven water baths (R² = 0.997).</li>
+      </ul>
+      <figure class="fig">
+        <img src="../img/asv/pressure-circuit.png" width="980" height="500" loading="lazy"
+             alt="Schematic: MPX5700 output into an MCP602 unity-gain buffer, then an inverting amplifier with 10 kΩ input and 115 kΩ feedback resistors and a 1 V reference from a 40 kΩ / 10 kΩ divider" />
+        <figcaption>Pressure-sensor conditioning: buffer, then gain of −11.5 around a 1 V reference.</figcaption>
+      </figure>
+      <p>One problem showed up in testing: whenever a motor ran, every sensor output turned into a sawtooth from electrical noise. That is why the winch holds for 5 seconds at each depth. Samples are only trusted once the motor is off and the noise has died down, and the hold also gives the thermistor time to settle.</p>
+
+      <h2>Results</h2>
+      <p>The pressure sensor tracked the winch sequence cleanly. The depth trace shows the programmed staircase, with small wobbles from waves during each hold.</p>
+      <figure class="fig">
+        <img src="../img/asv/depth-profile.png" width="976" height="220" loading="lazy"
+             alt="Plot of depth against time at Dana Point, stepping down to about 1.8 m in a staircase and then back up" />
+        <figcaption>Depth during the Dana Point run: 3-second descents, 5-second holds.</figcaption>
+      </figure>
+      <p>Light followed the Beer-Lambert law in the cleanest window of the run, <span class="num">t = 58–70 s</span>. The fit gives an attenuation coefficient of <strong>α = 0.855 m⁻¹</strong> (R² = 0.963), inside the 0.3–2.0 m⁻¹ range published for turbid coastal water. To be clear about the limits: the rest of the run was too noisy from wave motion to fit, and this window only spans 0.45–0.73 m of depth.</p>
+      <figure class="fig small">
+        <img src="../img/asv/light-vs-depth.png" width="920" height="748" loading="lazy"
+             alt="Scatter plot of luminosity against depth from 0.45 to 0.73 m with an exponential fit, Lux = 141063 e^(−0.855 d), R² = 0.9629" />
+        <figcaption>Light against depth with the exponential fit.</figcaption>
+      </figure>
+      <p>The thermistor failed. It worked in pool tests, but in seawater its output railed almost immediately: the leads were not sealed well enough, and conductive saltwater shorted across them. The circuit was fine. The waterproofing was not.</p>
+
+      <h2>Poster session</h2>
+      <p>E80 ends with a poster session where every team presents its project. Ours, <em>Autonomous Surface Robot for Depth-Resolved Environmental Data</em>, covered the problem, the sensor circuits and their calibration, the Dana Point deployment and the results. Its future-work section named the fixes the results point to: seal the electrical connections better and validate the sensors in saltwater before going back out.</p>
+      <figure class="fig small">
+        <img src="../img/asv/poster-session.jpg" width="900" height="1200" loading="lazy"
+             alt="Trusten standing beside the Team 15 poster, Autonomous Surface Robot for Depth-Resolved Environmental Data, at the E80 poster session" />
+        <figcaption>With our Team 15 poster at the E80 poster session.</figcaption>
+      </figure>
+    </article>
+
+    <section class="doc" aria-labelledby="report-title">
+      <h2 class="section-label" id="report-title">Full report</h2>
+      <a class="report-card" href="../E80_Final_Report.pdf">
+        <img src="../img/asv/report-preview.png" width="927" height="1200"
+             alt="First page of the E80 report, Depth-Resolved Environmental Sensing Using an Autonomous Surface Vehicle with Deployable Winch Payload" loading="lazy" />
+        <span><strong>Read the E80 final report</strong><small>PDF · 7 pages · 4.9 MB</small></span>
+      </a>
+    </section>
+</div>
+</main>
+<div class="wrap page">
+
+  <nav class="project-switch" aria-label="More featured projects">
+    <a href="../message-display/">← WiFi message display</a>
+    <a href="../clinic/">RISC-V quantum control →</a>
+  </nav>
+
+  <footer class="site-foot">
+    <a href="../">Back to portfolio</a>
+    <nav aria-label="Elsewhere">
+      <a href="../about/">About</a>
+      <a href="../resume.pdf">Resume</a>
+      <a href="mailto:tlehmannkarp@g.hmc.edu">Email</a>
+      <a href="https://github.com/trusten5">GitHub</a>
+      <a href="https://linkedin.com/in/trustenlk">LinkedIn</a>
+    </nav>
+  </footer>
+
+</div>
+</body>
+</html>

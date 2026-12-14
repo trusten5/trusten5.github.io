@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RISC-V quantum control on RFSoC · Trusten Lehmann-Karp</title>
+  <meta name="description" content="Open-source HMC Clinic project sponsored by HRL Laboratories: replacing QICK's custom timed processor with a RISC-V core on a Xilinx UltraScale+ RFSoC." />
+  <link rel="canonical" href="https://trustenlk.dev/clinic/" />
+  <meta name="theme-color" content="#0f4a37" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://trustenlk.dev/clinic/" />
+  <meta property="og:title" content="RISC-V quantum control on RFSoC · Trusten Lehmann-Karp" />
+  <meta property="og:description" content="Open-source HMC Clinic project replacing QICK's custom timed processor with a RISC-V core on a Xilinx UltraScale+ RFSoC." />
+  <meta property="og:image" content="https://trustenlk.dev/img/clinic/board_sweep.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RISC-V quantum control on RFSoC · Trusten Lehmann-Karp" />
+  <meta name="twitter:description" content="Open-source HMC Clinic project replacing QICK's custom timed processor with a RISC-V core on a Xilinx UltraScale+ RFSoC." />
+  <meta name="twitter:image" content="https://trustenlk.dev/img/clinic/board_sweep.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../site.css" />
+  <script data-goatcounter="https://tman5.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<div class="band">
+<div class="wrap page">
+
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../">Trusten Lehmann-Karp</a> / RISC-V quantum control on RFSoC</nav>
+
+    <header class="project-head">
+      <h1>RISC-V quantum control on RFSoC</h1>
+      <p class="standfirst">A fully open-source, year-long HMC Clinic project integrating a RISC-V core with QICK on a Xilinx RFSoC.</p>
+      <p class="spec">6,000 / 6,000 words<span class="sep">·</span>100,000-word soak, 0 errors<span class="sep">·</span>+0.019 ns setup slack at 500 MHz</p>
+    </header>
+</div>
+</div>
+<div class="wrap page">
+
+
+    <dl class="facts">
+      <div><dt>My role</dt><dd>Lead on the communication module and a custom hardware accelerator</dd></div>
+      <div><dt>Team</dt><dd>HMC Engineering Clinic, sponsored by HRL Laboratories</dd></div>
+      <div><dt>When</dt><dd>Sep 2026 to now</dd></div>
+      <div><dt>Source</dt><dd><a href="https://github.com/juliacygong/HRL_clinic">Public team repository on GitHub</a></dd></div>
+    </dl>
+
+    <figure class="hero">
+      <img src="../img/clinic/board_sweep.png" width="1800" height="840"
+           alt="On-board ZCU216 loopback sweep: 6,000 of 6,000 random 32-bit words received bit-exact across twelve link settings, with zero errors" />
+      <figcaption>On-board loopback sweep on the ZCU216: 500 random words at each of twelve link settings, all 6,000 received bit-exact.</figcaption>
+    </figure>
+
+    <article class="prose">
+      <h2>The problem</h2>
+      <p><strong>QICK</strong> (the Quantum Instrumentation Control Kit) generates and reads the RF pulses that control qubits on a Xilinx RFSoC FPGA. Its pulse timing is normally sequenced by the custom <code>tprocv2</code> processor. Our goal is to integrate <strong>RISC-Q</strong>, a RISC-V-compatible core, while retaining QICK's signal generators, readouts and DSP.</p>
+
+      <h2>What I'm building</h2>
+      <p>I lead two parts of the integration:</p>
+      <ul>
+        <li><strong>The communication module</strong>, which lets multiple ZCU216 boards exchange 32-bit words, synchronize their start and agree on time through memory-mapped registers.</li>
+        <li><strong>The wave-word bridge and accelerator interface</strong>, written in SpinalHDL. The bridge converts RISC-V register writes into QICK's 168-bit signal-generator command and releases each command from a timed queue so its pulse starts on the requested cycle.</li>
+      </ul>
+      <p>The integration adapts the interfaces around the processor while retaining QICK's existing signal-generation, readout and DSP blocks.</p>
+
+      <figure class="fig wide">
+        <img src="../img/clinic/wave_packet.png" width="2600" height="1436" loading="lazy"
+             alt="Annotated XCOM simulation waveform showing a 40-bit packet carrying hexadecimal 1234BEEF through transmit and receive state machines into the receive register" />
+        <figcaption>Simulation of the exact XCOM RTL used in the bitstream. One 40-bit packet carries <code>0x1234BEEF</code>; the receiver reconstructs the word and asserts valid after 1,248 ns on the wire.</figcaption>
+      </figure>
+
+      <h2>Measured on hardware</h2>
+      <p>The communication link has progressed from simulation through in-fabric loopback and PMOD pin testing on a ZCU216:</p>
+      <ul>
+        <li><strong>6,000 of 6,000</strong> random 32-bit words arrived bit-exact across a 31.25–250 Mb/s sweep.</li>
+        <li>A separate <strong>100,000-word soak completed with zero errors</strong>.</li>
+        <li>Board synchronization completed <strong>20 of 20 times</strong> with either the on-chip tick generator or software-generated pulses.</li>
+        <li>The post-route loopback build met every timing constraint, including <strong>+0.019 ns setup slack at 500 MHz</strong>.</li>
+      </ul>
+
+      <figure class="fig wide">
+        <img src="../img/clinic/timing_slack.png" width="2200" height="800" loading="lazy"
+             alt="Post-route setup and hold slack for four clock domains, all positive, including 0.019 nanoseconds setup slack at 500 megahertz" />
+        <figcaption>Post-route timing: all clock constraints met.</figcaption>
+      </figure>
+      <figure class="fig wide">
+        <img src="../img/clinic/utilization.png" width="2200" height="760" loading="lazy"
+             alt="Post-route FPGA utilization by block, with XCOM using 467 LUTs and 1,166 flip-flops" />
+        <figcaption>XCOM uses 467 LUTs (1.2% of the design) and 1,166 flip-flops (2.3%).</figcaption>
+      </figure>
+
+      <h2>Verification changed the design</h2>
+      <p>Formal verification found that a scheduled word could be lost if the signal generator was not ready on its release cycle, and that the tenth pending pulse exceeded the queue's capacity. Those counterexamples led to a four-entry output buffer and sticky <code>dropOut</code>, <code>dropSched</code> and <code>late</code> flags.</p>
+
+      <h2>Status</h2>
+      <p>In progress. Loopback, pin-mux, timing and single-board synchronization are verified. The next communication milestone is two ZCU216 boards connected by a cable with a shared clock. The wave-word bridge has simulation and formal results; full end-to-end operation with the signal-generator path is still being integrated.</p>
+
+      <h2>Open source</h2>
+      <p>The team's work is public. Our repository preserves the full history of both upstream projects in one tree: QICK at the root and RISC-Q under <code>risc-q/</code>. That makes the integration reproducible with a normal clone and lets us continue pulling changes from both upstreams.</p>
+    </article>
+</div>
+</main>
+<div class="wrap page">
+
+  <nav class="project-switch" aria-label="More featured projects">
+    <a href="../asv/">← Autonomous surface vehicle</a>
+    <a href="../message-display/">WiFi message display →</a>
+  </nav>
+
+  <footer class="site-foot">
+    <a href="../">Back to portfolio</a>
+    <nav aria-label="Elsewhere">
+      <a href="../about/">About</a>
+      <a href="../resume.pdf">Resume</a>
+      <a href="mailto:tlehmannkarp@g.hmc.edu">Email</a>
+      <a href="https://github.com/trusten5">GitHub</a>
+      <a href="https://linkedin.com/in/trustenlk">LinkedIn</a>
+    </nav>
+  </footer>
+
+</div>
+</body>
+</html>

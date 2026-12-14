@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home lab automation stack · Trusten Lehmann-Karp</title>
+  <meta name="description" content="Ten self-hosted services and local LLMs on one machine, controlled over WhatsApp, with nothing exposed outside the home network." />
+  <link rel="canonical" href="https://trustenlk.dev/homelab/" />
+  <meta name="theme-color" content="#0f4a37" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://trustenlk.dev/homelab/" />
+  <meta property="og:title" content="Home lab automation stack · Trusten Lehmann-Karp" />
+  <meta property="og:description" content="Ten self-hosted services and local LLMs on one machine, with inference and stored data kept local." />
+  <meta property="og:image" content="https://trustenlk.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Home lab automation stack · Trusten Lehmann-Karp" />
+  <meta name="twitter:description" content="Ten self-hosted services and local LLMs on one machine, with inference and stored data kept local." />
+  <meta name="twitter:image" content="https://trustenlk.dev/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../site.css" />
+  <script data-goatcounter="https://tman5.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<div class="band">
+<div class="wrap page">
+
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../">Trusten Lehmann-Karp</a> / Home lab automation stack</nav>
+
+    <header class="project-head">
+      <h1>Home lab automation stack</h1>
+      <p class="standfirst">Self-hosted services and local LLMs on one machine, controlled from my phone over WhatsApp. Inference and stored data stay local.</p>
+      <p class="spec">10 services<span class="sep">·</span>4 automation scripts<span class="sep">·</span>0 open ports</p>
+    </header>
+</div>
+</div>
+<div class="wrap page">
+
+
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Solo</dd></div>
+      <div><dt>When</dt><dd>2026</dd></div>
+      <div><dt>Built with</dt><dd>Docker Compose, Caddy, Ollama, FastAPI, Python</dd></div>
+      <div><dt>Links</dt><dd><a href="https://github.com/trusten5/home-lab">Source on GitHub</a></dd></div>
+    </dl>
+
+    <article class="prose">
+      <h2>The problem</h2>
+      <p>I wanted local LLM inference with no per-query cost and no data leaving my machine. I also wanted real hands-on time with Docker networking and a reverse proxy instead of only reading about them.</p>
+
+      <h2>What I built</h2>
+      <p>Ten Docker services on one host: chat UIs for local models (Open WebUI, LibreChat), a personal knowledge base (AnythingLLM), OCR document search (Paperless-ngx), private metasearch (SearXNG), and a monitoring stack (Homepage, Uptime Kuma, ntfy, Portainer). Caddy fronts all of them as one reverse proxy and gives each a clean <code>*.home</code> hostname.</p>
+      <p>Ollama runs directly on the host, serving <code>deepseek-r1:8b</code> for chat and <code>qwen2.5vl:7b</code> for OCR. Containers reach it through <code>host.docker.internal</code>. The internal services are not publicly exposed: no port forwarding, no public DNS and no tunnel. WhatsApp is only the remote command channel; model inference and the data behind each service remain on the host.</p>
+      <p>Four scripts feed the knowledge base: a reading digest, a daily arXiv and Hugging Face tracker, a handwritten-notes transcriber, and a keyword job-board watcher (that one needs no LLM).</p>
+
+      <h2>The WhatsApp bridge</h2>
+      <p>A dashboard I have to be at my desk to check isn't very useful, so a small FastAPI service lets me trigger any of this from my phone. Every webhook is HMAC-verified and checked against a phone-number allowlist that fails closed. A message from an unknown number gets silence, not even an error reply.</p>
+    </article>
+</div>
+</main>
+<div class="wrap page">
+
+  <footer class="site-foot">
+    <a href="../">Back to portfolio</a>
+    <nav aria-label="Elsewhere">
+      <a href="../about/">About</a>
+      <a href="../resume.pdf">Resume</a>
+      <a href="mailto:tlehmannkarp@g.hmc.edu">Email</a>
+      <a href="https://github.com/trusten5">GitHub</a>
+      <a href="https://linkedin.com/in/trustenlk">LinkedIn</a>
+    </nav>
+  </footer>
+
+</div>
+</body>
+</html>

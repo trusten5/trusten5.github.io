@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WiFi message display · Trusten Lehmann-Karp</title>
+  <meta name="description" content="An open-source ESP32 physical inbox: MQTT messages light a NeoPixel ring and an RFID tap reveals them on a 128×64 OLED." />
+  <link rel="canonical" href="https://trustenlk.dev/message-display/" />
+  <meta name="theme-color" content="#0f4a37" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://trustenlk.dev/message-display/" />
+  <meta property="og:title" content="WiFi message display · Trusten Lehmann-Karp" />
+  <meta property="og:description" content="An ESP32 physical inbox: MQTT messages light a NeoPixel ring and an RFID tap reveals them on an OLED." />
+  <meta property="og:image" content="https://trustenlk.dev/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WiFi message display · Trusten Lehmann-Karp" />
+  <meta name="twitter:description" content="An ESP32 physical inbox: MQTT messages light a NeoPixel ring and an RFID tap reveals them on an OLED." />
+  <meta name="twitter:image" content="https://trustenlk.dev/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../site.css" />
+  <script data-goatcounter="https://tman5.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<div class="band">
+<div class="wrap page">
+
+  <nav class="crumb" aria-label="Breadcrumb"><a href="../">Trusten Lehmann-Karp</a> / WiFi message display</nav>
+
+    <header class="project-head">
+      <h1>WiFi message display</h1>
+      <p class="standfirst">A physical inbox that makes receiving a message tangible: light signals that something is waiting, and an RFID tap reveals it.</p>
+      <p class="spec">ESP32-S3<span class="sep">·</span>MQTT<span class="sep">·</span>MFRC522 RFID<span class="sep">·</span>128×64 OLED</p>
+    </header>
+</div>
+</div>
+<div class="wrap page">
+
+
+    <dl class="facts">
+      <div><dt>Role</dt><dd>Solo project</dd></div>
+      <div><dt>When</dt><dd>2026</dd></div>
+      <div><dt>Built with</dt><dd>Embedded C++ / Arduino, ESP32-S3, Adafruit IO, OpenWeatherMap</dd></div>
+      <div><dt>Source</dt><dd><a href="https://github.com/trusten5/esp32-wifi-message-display">Public repository on GitHub</a></dd></div>
+    </dl>
+
+    <article class="prose">
+      <h2>The interaction</h2>
+      <p>A message published to an Adafruit IO MQTT feed reaches the ESP32 immediately. The NeoPixel ring lights to show that something is waiting, but the message remains hidden. Tapping a paired NFC card or fob on the MFRC522 reader reveals it on the 128×64 OLED.</p>
+      <p>The separation between notification and reveal is the point: instead of another screen demanding attention, the object waits for a deliberate physical action.</p>
+
+      <h2>What it does between messages</h2>
+      <p>When the inbox is empty, the display rotates through useful ambient screens rather than sitting blank:</p>
+      <ul>
+        <li>a dual-timezone clock;</li>
+        <li>live weather from OpenWeatherMap;</li>
+        <li>a distance tracker between configured coordinates;</li>
+        <li>pixel-art animations and a screensaver.</li>
+      </ul>
+      <p>Messages can also contain small control codes that trigger a pulsing heart, sunrise, moon, flower, fireworks or stars animation instead of plain text.</p>
+
+      <h2>Hardware and software</h2>
+      <p>The ESP32-S3 coordinates four interfaces: WiFi and MQTT for delivery, SPI for the RFID reader, I²C for the OLED, and a timed output for the NeoPixel ring. Device-specific values (WiFi credentials, API keys, feed names, RFID UIDs, timezones and coordinates) live in a local configuration file excluded from version control. The repository includes a safe example configuration so the project can be cloned and reproduced without exposing credentials.</p>
+
+      <h2>Open source</h2>
+      <p>The complete firmware, example configuration and setup instructions are available in the <a href="https://github.com/trusten5/esp32-wifi-message-display">public repository</a>.</p>
+    </article>
+</div>
+</main>
+<div class="wrap page">
+
+  <nav class="project-switch" aria-label="More featured projects">
+    <a href="../clinic/">← RISC-V quantum control</a>
+    <a href="../asv/">Autonomous surface vehicle →</a>
+  </nav>
+
+  <footer class="site-foot">
+    <a href="../">Back to portfolio</a>
+    <nav aria-label="Elsewhere">
+      <a href="../about/">About</a>
+      <a href="../resume.pdf">Resume</a>
+      <a href="mailto:tlehmannkarp@g.hmc.edu">Email</a>
+      <a href="https://github.com/trusten5">GitHub</a>
+      <a href="https://linkedin.com/in/trustenlk">LinkedIn</a>
+    </nav>
+  </footer>
+
+</div>
+</body>
+</html>
