@@ -41,7 +41,7 @@
 
 
     <dl class="facts">
-      <div><dt>My role</dt><dd>Lead on the communication module and a custom hardware accelerator</dd></div>
+      <div><dt>My role</dt><dd>Communication module and the hardware accelerator’s result interface</dd></div>
       <div><dt>Team</dt><dd>HMC Engineering Clinic, sponsored by HRL Laboratories</dd></div>
       <div><dt>When</dt><dd>Sep 2026 to now</dd></div>
       <div><dt>Source</dt><dd><a href="https://github.com/juliacygong/HRL_clinic">Public team repository on GitHub</a></dd></div>
@@ -58,10 +58,10 @@
       <p><strong>QICK</strong> (the Quantum Instrumentation Control Kit) generates and reads the RF pulses that control qubits on a Xilinx RFSoC FPGA. Its pulse timing is normally sequenced by the custom <code>tprocv2</code> processor. Our goal is to integrate <strong>RISC-Q</strong>, a RISC-V-compatible core, while retaining QICK's signal generators, readouts and DSP.</p>
 
       <h2>What I'm building</h2>
-      <p>I lead two parts of the integration:</p>
+      <p>I work on two parts of the integration:</p>
       <ul>
         <li><strong>The communication module</strong>, which lets multiple ZCU216 boards exchange 32-bit words, synchronize their start and agree on time through memory-mapped registers.</li>
-        <li><strong>The wave-word bridge and accelerator interface</strong>, written in SpinalHDL. The bridge converts RISC-V register writes into QICK's 168-bit signal-generator command and releases each command from a timed queue so its pulse starts on the requested cycle.</li>
+        <li><strong>The accelerator’s result interface</strong>, written in SpinalHDL. Reads block until the result is ready, so the core stalls instead of picking up a stale correction.</li>
       </ul>
       <p>The integration adapts the interfaces around the processor while retaining QICK's existing signal-generation, readout and DSP blocks.</p>
 
