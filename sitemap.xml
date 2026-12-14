@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://trusten5.github.io/</loc>
-  </url>
+  <url><loc>https://trustenlk.dev/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://trustenlk.dev/about/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://trustenlk.dev/asv/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://trustenlk.dev/clinic/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://trustenlk.dev/homelab/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://trustenlk.dev/message-display/</loc><lastmod>2026-12-14</lastmod></url>
 </urlset>

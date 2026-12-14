@@ -4,33 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Trusten Lehmann-Karp</title>
-  <meta name="description" content="Trusten Lehmann-Karp — Engineering @ HMC '28. Applied ML systems and hardware projects, from production soccer analytics pipelines to embedded IoT devices." />
+  <meta name="description" content="Trusten Lehmann-Karp, Engineering at Harvey Mudd '28. Embedded and FPGA systems, experimental hardware and applied machine learning." />
+
+  <link rel="canonical" href="https://trustenlk.dev/" />
+  <meta name="theme-color" content="#0f4a37" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://trusten5.github.io/" />
+  <meta property="og:url" content="https://trustenlk.dev/" />
   <meta property="og:title" content="Trusten Lehmann-Karp" />
-  <meta property="og:description" content="Engineering @ HMC '28. Applied ML systems and hardware projects, from production soccer analytics pipelines to embedded IoT devices." />
-  <meta property="og:image" content="https://trusten5.github.io/og-image.png" />
+  <meta property="og:description" content="Engineering at Harvey Mudd '28. Embedded and FPGA systems, experimental hardware and applied machine learning." />
+  <meta property="og:image" content="https://trustenlk.dev/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Trusten Lehmann-Karp" />
-  <meta name="twitter:description" content="Engineering @ HMC '28. Applied ML systems and hardware projects, from production soccer analytics pipelines to embedded IoT devices." />
-  <meta name="twitter:image" content="https://trusten5.github.io/og-image.png" />
+  <meta name="twitter:description" content="Engineering at Harvey Mudd '28. Embedded and FPGA systems, experimental hardware and applied machine learning." />
+  <meta name="twitter:image" content="https://trustenlk.dev/og-image.png" />
 
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Trusten Lehmann-Karp",
-    "url": "https://trusten5.github.io/",
-    "jobTitle": "ML Engineer",
-    "worksFor": { "@type": "Organization", "name": "Priori Sport" },
-    "alumniOf": { "@type": "CollegeOrUniversity", "name": "Harvey Mudd College" },
+    "url": "https://trustenlk.dev/",
+    "affiliation": { "@type": "CollegeOrUniversity", "name": "Harvey Mudd College" },
     "sameAs": [
       "https://github.com/trusten5",
       "https://linkedin.com/in/trustenlk"
@@ -40,1016 +41,209 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #0a0a0a;
-      --bg-2: #121210;
-      --ink: #e8e6e1;
-      --ink-2: #a6a39c;
-      --ink-3: #8a8780;
-      --rule: #232320;
-      --accent: #5fd4a0;
-      --mono: 'IBM Plex Mono', monospace;
-    }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--mono);
-      font-size: 15px;
-      line-height: 1.7;
-      min-height: 100vh;
-    }
-
-    a { color: inherit; }
-
-    /* ── Shell ── */
-    .shell {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      min-height: 100vh;
-    }
-
-    /* ── Sidebar ── */
-    .sidebar {
-      position: sticky;
-      top: 0;
-      height: 100vh;
-      padding: 56px 36px;
-      border-right: 1px solid var(--rule);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .tagline {
-      font-size: 11px;
-      font-weight: 400;
-      color: var(--ink-3);
-      letter-spacing: 0.06em;
-      margin-bottom: 20px;
-    }
-
-    .name {
-      font-size: clamp(1.7rem, 2.4vw, 2.1rem);
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      line-height: 1.25;
-      margin-bottom: 24px;
-    }
-
-    .name .accent { color: var(--accent); }
-
-    .bio {
-      font-size: 13px;
-      color: var(--ink-2);
-      line-height: 1.8;
-      margin-bottom: 32px;
-    }
-
-    .bio a {
-      text-decoration: underline;
-      text-decoration-color: var(--rule);
-      text-underline-offset: 3px;
-      transition: text-decoration-color 0.2s, color 0.2s;
-    }
-    .bio a:hover { color: var(--accent); text-decoration-color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: auto;
-      padding-top: 32px;
-    }
-
-    .nav-link {
-      font-size: 12px;
-      color: var(--ink-2);
-      text-decoration: none;
-      letter-spacing: 0.03em;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      transition: color 0.2s;
-      width: fit-content;
-    }
-
-    .nav-link::before {
-      content: '→';
-      color: var(--ink-3);
-      transition: color 0.2s, transform 0.2s;
-    }
-
-    .nav-link:hover { color: var(--accent); }
-    .nav-link:hover::before { color: var(--accent); transform: translateX(2px); }
-
-    /* ── Content ── */
-    .content {
-      padding: 56px 48px 96px;
-      max-width: 760px;
-    }
-
-    section { margin-bottom: 72px; }
-
-    .section-head {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 28px;
-    }
-
-    .section-idx {
-      font-size: 12px;
-      color: var(--ink-3);
-    }
-
-    .section-title {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    /* ── Project rows ── */
-    .project-row {
-      display: block;
-      width: 100%;
-      padding: 20px 0;
-      background: none;
-      border: none;
-      border-bottom: 1px solid var(--rule);
-      border-left: 2px solid transparent;
-      font-family: inherit;
-      text-align: left;
-      cursor: pointer;
-      position: relative;
-      transition: border-color 0.2s, padding-left 0.2s;
-    }
-
-    .project-row:first-child { border-top: 1px solid var(--rule); }
-
-    .project-row:hover {
-      border-left-color: var(--accent);
-      padding-left: 16px;
-    }
-
-    .project-row.cur-asv:hover    { cursor: url('cursor-boat.svg') 12 12, pointer; }
-    .project-row.cur-soccer:hover { cursor: url('cursor-soccer.svg') 12 12, pointer; }
-    .project-row.cur-rfid:hover   { cursor: url('cursor-wifi.svg') 12 12, pointer; }
-    .project-row.cur-homelab:hover { cursor: url('cursor-terminal.svg') 12 12, pointer; }
-    .project-row.cur-casefile:hover { cursor: url('cursor-folder.svg') 12 12, pointer; }
-    .project-row.cur-ghostpost:hover { cursor: url('cursor-ghost.svg') 12 12, pointer; }
-
-    .project-row-top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      margin-bottom: 6px;
-    }
-
-    .project-title-group {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-    }
-
-    .project-idx {
-      font-size: 11px;
-      color: var(--ink-3);
-    }
-
-    .project-title {
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .project-arrow {
-      font-size: 13px;
-      color: var(--ink-3);
-      transition: color 0.2s, transform 0.2s;
-      flex-shrink: 0;
-    }
-
-    .project-row:hover .project-arrow {
-      color: var(--accent);
-      transform: translateX(3px);
-    }
-
-    .project-sub {
-      font-size: 13px;
-      color: var(--ink-2);
-      margin-bottom: 10px;
-      max-width: 560px;
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 0;
-      font-size: 11px;
-      color: var(--ink-3);
-    }
-
-    .project-tags span:not(:last-child)::after {
-      content: '/';
-      margin: 0 8px;
-      color: var(--rule);
-    }
-
-    /* ── Modal ── */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(10, 10, 10, 0.75);
-      backdrop-filter: blur(3px);
-      z-index: 100;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-
-    .modal-overlay.open { display: flex; }
-
-    .modal {
-      background: var(--bg-2);
-      max-width: 640px;
-      width: 100%;
-      max-height: 88vh;
-      overflow-y: auto;
-      padding: 44px;
-      position: relative;
-      border: 1px solid var(--rule);
-      animation: modalIn 0.2s ease;
-    }
-
-    .modal:focus { outline: none; }
-
-    @keyframes modalIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 20px;
-      right: 24px;
-      font-family: var(--mono);
-      font-size: 12px;
-      color: var(--ink-3);
-      background: none;
-      border: none;
-      cursor: pointer;
-      letter-spacing: 0.03em;
-      transition: color 0.2s;
-    }
-
-    .modal-close:hover { color: var(--accent); }
-
-    .modal-title {
-      font-size: 1.3rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      margin-bottom: 6px;
-    }
-
-    .modal-sub {
-      font-size: 12px;
-      color: var(--ink-3);
-      margin-bottom: 24px;
-    }
-
-    .modal-body p {
-      font-size: 13.5px;
-      color: var(--ink-2);
-      line-height: 1.85;
-      margin-bottom: 16px;
-    }
-
-    .modal-body strong { color: var(--ink); font-weight: 500; }
-
-    .modal-img {
-      width: 100%;
-      height: 220px;
-      object-fit: cover;
-      object-position: center 30%;
-      display: block;
-      margin-bottom: 24px;
-      filter: grayscale(15%);
-      border: 1px solid var(--rule);
-    }
-
-    .modal-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 0;
-      font-size: 11px;
-      color: var(--ink-3);
-      margin-top: 20px;
-    }
-
-    .modal-tags span:not(:last-child)::after {
-      content: '/';
-      margin: 0 8px;
-      color: var(--rule);
-    }
-
-    .modal-link {
-      font-size: 12px;
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid var(--ink-3);
-      padding-bottom: 2px;
-      transition: color 0.2s, border-color 0.2s;
-      display: inline-block;
-      margin-bottom: 24px;
-    }
-    .modal-link:hover { color: var(--accent); border-color: var(--accent); }
-
-    /* ── Skills ── */
-    .skills-list {
-      display: flex;
-      flex-wrap: wrap;
-      font-size: 13px;
-      color: var(--ink-2);
-    }
-
-    .skill-item { padding: 4px 0; }
-
-    .skill-item:not(:last-child)::after {
-      content: '/';
-      margin: 0 12px;
-      color: var(--rule);
-    }
-
-    /* ── Education ── */
-    .edu-block {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 20px 0;
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-    }
-
-    .edu-school { font-size: 14px; font-weight: 500; color: var(--ink); }
-    .edu-deg { font-size: 13px; color: var(--ink-2); margin-top: 4px; }
-
-    .edu-year {
-      font-size: 11px;
-      color: var(--ink-3);
-      white-space: nowrap;
-    }
-
-    .edu-detail {
-      font-size: 12px;
-      color: var(--ink-3);
-      margin-top: 10px;
-    }
-
-    .mini-icon {
-      display: inline-block;
-      width: 13px;
-      height: 13px;
-      vertical-align: -2px;
-      margin: 0 1px;
-    }
-
-    .mini-icon svg { display: block; transform-origin: 50% 50%; }
-
-    .mini-icon.spin svg { animation: mini-spin 3.2s linear infinite; }
-    .mini-icon.pulse svg { animation: mini-pulse 1.8s ease-in-out infinite; }
-    .mini-icon.bob svg { animation: mini-bob 2.4s ease-in-out infinite; transform-origin: 50% 90%; }
-
-    .mini-icon.wifi-pulse svg path:nth-of-type(1) { animation: mini-wifi 1.8s ease-in-out infinite; }
-    .mini-icon.wifi-pulse svg path:nth-of-type(2) { animation: mini-wifi 1.8s ease-in-out infinite 0.25s; }
-    .mini-icon.wifi-pulse svg path:nth-of-type(3) { animation: mini-wifi 1.8s ease-in-out infinite 0.5s; }
-
-    @keyframes mini-spin { to { transform: rotate(360deg); } }
-    @keyframes mini-pulse {
-      0%, 100% { opacity: 0.55; transform: scale(0.9); }
-      50%      { opacity: 1;    transform: scale(1.1); }
-    }
-    @keyframes mini-bob {
-      0%, 100% { transform: translateY(0) rotate(-5deg); }
-      50%      { transform: translateY(-1.5px) rotate(5deg); }
-    }
-    @keyframes mini-wifi {
-      0%, 100% { opacity: 0.25; }
-      50%      { opacity: 1; }
-    }
-
-    .status-dot {
-      display: inline-block;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--accent);
-      margin-left: 7px;
-      vertical-align: 1px;
-      animation: mini-pulse 1.8s ease-in-out infinite;
-    }
-
-    .blink-cursor {
-      display: inline-block;
-      color: var(--accent);
-      font-weight: 600;
-      animation: mini-blink 1s steps(1) infinite;
-    }
-    @keyframes mini-blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .mini-icon.spin svg,
-      .mini-icon.pulse svg,
-      .mini-icon.bob svg,
-      .mini-icon.wifi-pulse svg path,
-      .status-dot,
-      .blink-cursor { animation: none; }
-    }
-
-    /* ── Activity ── */
-    .github-graph-link {
-      display: block;
-      border: 1px solid var(--rule);
-      background: var(--bg-2);
-      padding: 16px 18px;
-      overflow-x: auto;
-      text-decoration: none;
-      transition: border-color 0.2s;
-      max-width: 480px;
-    }
-    .github-graph-link:hover { border-color: var(--accent); }
-    .github-graph-link img {
-      display: block;
-      width: 100%;
-      min-width: 420px;
-      filter: invert(1) hue-rotate(180deg);
-    }
-
-    .github-graph-caption {
-      font-size: 11px;
-      color: var(--ink-3);
-      margin-top: 10px;
-    }
-
-    /* ── Footer ── */
-    footer {
-      margin-top: 80px;
-      padding-top: 24px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .footer-name {
-      font-size: 11px;
-      color: var(--ink-3);
-      letter-spacing: 0.03em;
-    }
-
-    .footer-links { display: flex; gap: 18px; }
-
-    .footer-link {
-      font-size: 11px;
-      color: var(--ink-3);
-      text-decoration: none;
-      letter-spacing: 0.03em;
-      transition: color 0.2s;
-    }
-
-    .footer-link:hover { color: var(--accent); }
-
-    /* ── Focus states ── */
-    a:focus-visible,
-    button:focus-visible,
-    .project-row:focus-visible {
-      outline: 1px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    /* ── Responsive ── */
-    @media (max-width: 860px) {
-      .shell { display: block; }
-
-      .sidebar {
-        position: static;
-        height: auto;
-        border-right: none;
-        border-bottom: 1px solid var(--rule);
-        padding: 40px 24px;
-      }
-
-      .nav-links {
-        margin-top: 28px;
-        padding-top: 0;
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 20px;
-      }
-
-      .content { padding: 48px 24px 80px; max-width: none; }
-
-      .modal { padding: 32px 22px; }
-
-      .edu-block { flex-direction: column; align-items: flex-start; gap: 4px; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="site.css" />
 
   <script data-goatcounter="https://tman5.goatcounter.com/count"
-          async src="//gc.zgo.at/count.js"></script>
+          async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
+<div class="band">
+<div class="wrap">
 
-<div class="shell">
-
-  <!-- Sidebar -->
-  <aside class="sidebar">
-    <p class="tagline">ENGINEERING / ML / EMBEDDED SYSTEMS</p>
-    <h1 class="name">Trusten <span class="accent">Lehmann-Karp</span></h1>
-    <p class="bio">
-      Engineering @ <a href="https://hmc.edu" target="_blank" rel="noopener noreferrer">HMC</a> '28.
-      Applied ML systems and hardware projects — from production soccer analytics pipelines
-      to embedded IoT devices.
-    </p>
-    <nav class="nav-links">
-      <a class="nav-link" href="mailto:tlehmannkarp@g.hmc.edu">email<span class="status-dot" aria-hidden="true"></span></a>
-      <a class="nav-link" href="https://github.com/trusten5" target="_blank" rel="noopener noreferrer">github</a>
-      <a class="nav-link" href="https://linkedin.com/in/trustenlk" target="_blank" rel="noopener noreferrer">linkedin</a>
-      <a class="nav-link" href="resume-ai-ml.pdf" target="_blank" rel="noopener noreferrer">resume (ai/ml)</a>
-      <a class="nav-link" href="resume-hardware.pdf" target="_blank" rel="noopener noreferrer">resume (hardware)</a>
+  <header class="site-head">
+    <h1 class="site-name">Trusten Lehmann-Karp</h1>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="about/">About</a>
+      <a href="resume.pdf">Resume</a>
+      <a href="mailto:tlehmannkarp@g.hmc.edu">Email</a>
+      <a href="https://github.com/trusten5">GitHub</a>
+      <a href="https://linkedin.com/in/trustenlk">LinkedIn</a>
     </nav>
-  </aside>
-
-  <!-- Content -->
-  <main class="content">
-
-    <!-- Projects -->
-    <section>
-      <div class="section-head">
-        <span class="section-idx">01</span>
-        <span class="section-title">Projects</span>
-      </div>
-
-      <button type="button" class="project-row cur-asv" onclick="openModal('asv', this)">
-        <div class="project-row-top">
-          <div class="project-title-group">
-            <span class="project-idx">01</span>
-            <span class="project-title">Autonomous Surface Vehicle</span>
-          </div>
-          <span class="project-arrow">→</span>
-        </div>
-        <div class="project-sub">Depth-resolved environmental sensing with deployable winch payload</div>
-        <div class="project-tags">
-          <span>C++ / Teensy</span>
-          <span>Analog Circuit Design</span>
-          <span>MATLAB</span>
-          <span>Ocean Deployment <span class="mini-icon bob" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
-            <line x1="12" y1="3" x2="12" y2="14" stroke="#5fd4a0" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M12 4 L18 13 L12 13 Z" fill="#5fd4a0"/>
-            <path d="M4 14 L20 14 L17 19 Q12 21 7 19 Z" stroke="#5fd4a0" stroke-width="1.6" stroke-linejoin="round" fill="none"/>
-          </svg></span></span>
-        </div>
-      </button>
-
-      <button type="button" class="project-row cur-casefile" onclick="openModal('casefile', this)">
-        <div class="project-row-top">
-          <div class="project-title-group">
-            <span class="project-idx">02</span>
-            <span class="project-title">Casefile</span>
-          </div>
-          <span class="project-arrow">→</span>
-        </div>
-        <div class="project-sub">Full-stack job-search SaaS — a live feed scraped daily across ~225 companies, paired with an application tracker and a referral graph.</div>
-        <div class="project-tags">
-          <span>Next.js / React 19</span>
-          <span>Postgres (Supabase)</span>
-          <span>Clerk + Stripe</span>
-          <span>Cron Scraping Pipeline</span>
-        </div>
-      </button>
-
-      <button type="button" class="project-row cur-homelab" onclick="openModal('homelab', this)">
-        <div class="project-row-top">
-          <div class="project-title-group">
-            <span class="project-idx">03</span>
-            <span class="project-title">Home Lab Automation Stack</span>
-          </div>
-          <span class="project-arrow">→</span>
-        </div>
-        <div class="project-sub">Ten self-hosted services and four local-LLM scripts, remote-controlled over WhatsApp — no cloud, no exposed ports.</div>
-        <div class="project-tags">
-          <span>Docker / Compose</span>
-          <span>Self-Hosted LLMs</span>
-          <span>Python Automation</span>
-          <span>WhatsApp Bridge</span>
-        </div>
-      </button>
-
-      <button type="button" class="project-row cur-ghostpost" onclick="openModal('ghostpost', this)">
-        <div class="project-row-top">
-          <div class="project-title-group">
-            <span class="project-idx">04</span>
-            <span class="project-title">GhostPost</span>
-          </div>
-          <span class="project-arrow">→</span>
-        </div>
-        <div class="project-sub">Fully unattended AI pipeline — drafts, renders, and posts data-grounded video content to TikTok on a schedule, with cost-aware LLM routing and zero third-party infra.</div>
-        <div class="project-tags">
-          <span>TypeScript</span>
-          <span>Claude API</span>
-          <span>TikTok Auto-Posting</span>
-          <span>launchd Automation</span>
-        </div>
-      </button>
-
-      <button type="button" class="project-row cur-soccer" onclick="openModal('soccer', this)">
-        <div class="project-row-top">
-          <div class="project-title-group">
-            <span class="project-idx">05</span>
-            <span class="project-title">Soccer Analytics Pipeline</span>
-          </div>
-          <span class="project-arrow">→</span>
-        </div>
-        <div class="project-sub">Production ML models for professional tracking data — end-to-end spatiotemporal feature engineering and model evaluation on live MLS and NCAA event data.</div>
-        <div class="project-tags">
-          <span>Python</span>
-          <span>XGBoost</span>
-          <span>Spatiotemporal ML</span>
-          <span>MLS / NCAA</span>
-        </div>
-      </button>
-
-      <button type="button" class="project-row cur-rfid" onclick="openModal('rfid', this)">
-        <div class="project-row-top">
-          <div class="project-title-group">
-            <span class="project-idx">06</span>
-            <span class="project-title">WiFi Message Display</span>
-          </div>
-          <span class="project-arrow">→</span>
-        </div>
-        <div class="project-sub">IoT physical inbox — ESP32-based device that receives messages over MQTT and displays them on an OLED when an NFC fob is tapped.</div>
-        <div class="project-tags">
-          <span>ESP32</span>
-          <span>C++ / Arduino</span>
-          <span>MQTT <span class="mini-icon wifi-pulse" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
-            <path d="M2 7.5a14 14 0 0 1 20 0" stroke="#5fd4a0" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M5.5 11.5a9 9 0 0 1 13 0" stroke="#5fd4a0" stroke-width="1.6" stroke-linecap="round"/>
-            <path d="M9 15.5a4.2 4.2 0 0 1 6 0" stroke="#5fd4a0" stroke-width="1.6" stroke-linecap="round"/>
-            <circle cx="12" cy="19" r="1.5" fill="#5fd4a0"/>
-          </svg></span></span>
-          <span>RFID / NFC</span>
-        </div>
-      </button>
-    </section>
-
-    <!-- Skills -->
-    <section>
-      <div class="section-head">
-        <span class="section-idx">02</span>
-        <span class="section-title">Skills</span>
-      </div>
-      <div class="skills-list">
-        <span class="skill-item">Python</span>
-        <span class="skill-item">C / C++</span>
-        <span class="skill-item">MATLAB</span>
-        <span class="skill-item">Java</span>
-        <span class="skill-item">XGBoost</span>
-        <span class="skill-item">scikit-learn</span>
-        <span class="skill-item">PyTorch</span>
-        <span class="skill-item">HuggingFace</span>
-        <span class="skill-item">Pandas / NumPy</span>
-        <span class="skill-item">FastAPI</span>
-        <span class="skill-item">Next.js</span>
-        <span class="skill-item">ESP32 / Arduino</span>
-        <span class="skill-item">Embedded Systems</span>
-        <span class="skill-item">Analog Circuit Design</span>
-        <span class="skill-item">Git</span>
-        <span class="skill-item">SQL</span>
-      </div>
-    </section>
-
-    <!-- Education -->
-    <section>
-      <div class="section-head">
-        <span class="section-idx">03</span>
-        <span class="section-title">Education</span>
-      </div>
-      <div class="edu-block">
-        <div>
-          <div class="edu-school">Harvey Mudd College</div>
-          <div class="edu-deg">B.S. Engineering · Spanish Minor</div>
-        </div>
-        <div class="edu-year">2024 – 2028</div>
-      </div>
-      <div class="edu-detail">
-        <span class="mini-icon pulse" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
-          <path d="M9 4.2C7.1 4.2 5.6 5.7 5.5 7.5C4.1 8 3.1 9.3 3.1 10.9C3.1 12.3 3.9 13.6 5.1 14.2C5 14.5 5 14.8 5 15.1C5 17 6.5 18.6 8.4 18.7C8.9 20 10.2 21 11.7 21L12.3 21C13.8 21 15.1 20 15.6 18.7C17.5 18.6 19 17 19 15.1C19 14.8 19 14.5 18.9 14.2C20.1 13.6 20.9 12.3 20.9 10.9C20.9 9.3 19.9 8 18.5 7.5C18.4 5.7 16.9 4.2 15 4.2C13.9 4.2 13 4.7 12.4 5.4C11.8 4.7 10.9 4.2 9 4.2Z" stroke="#5fd4a0" stroke-width="0.9" stroke-linejoin="round"/>
-          <path d="M12 6.2C11.3 7.5 11.3 9 12 10.2C12.7 11.4 12.7 12.9 12 14.2C11.3 15.5 11.3 17 12 18.3" stroke="#5fd4a0" stroke-width="0.8" stroke-linecap="round"/>
-          <path d="M8 8.6C8.9 9 9.5 9.8 9.6 10.8" stroke="#5fd4a0" stroke-width="0.7" stroke-linecap="round"/>
-          <path d="M8.2 13C9 13.3 9.5 14 9.7 14.8" stroke="#5fd4a0" stroke-width="0.7" stroke-linecap="round"/>
-          <path d="M16.2 8.6C15.3 9 14.7 9.8 14.6 10.8" stroke="#5fd4a0" stroke-width="0.7" stroke-linecap="round"/>
-          <path d="M16 13C15.2 13.3 14.7 14 14.5 14.8" stroke="#5fd4a0" stroke-width="0.7" stroke-linecap="round"/>
-        </svg></span>
-        Dean's List &nbsp;·&nbsp; NCAA DIII Soccer
-        <span class="mini-icon spin" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none">
-          <circle cx="12" cy="12" r="9" stroke="#5fd4a0" stroke-width="1.4"/>
-          <polygon points="12,8.6 15.23,10.95 14,14.75 10,14.75 8.77,10.95" stroke="#5fd4a0" stroke-width="1.1" stroke-linejoin="round"/>
-          <line x1="12" y1="8.6" x2="12" y2="3.6" stroke="#5fd4a0" stroke-width="1.1" stroke-linecap="round"/>
-          <line x1="15.23" y1="10.95" x2="20" y2="9.4" stroke="#5fd4a0" stroke-width="1.1" stroke-linecap="round"/>
-          <line x1="14" y1="14.75" x2="16.94" y2="18.8" stroke="#5fd4a0" stroke-width="1.1" stroke-linecap="round"/>
-          <line x1="10" y1="14.75" x2="7.06" y2="18.8" stroke="#5fd4a0" stroke-width="1.1" stroke-linecap="round"/>
-          <line x1="8.77" y1="10.95" x2="4.01" y2="9.4" stroke="#5fd4a0" stroke-width="1.1" stroke-linecap="round"/>
-        </svg></span>
-      </div>
-    </section>
-
-    <!-- Activity -->
-    <section>
-      <div class="section-head">
-        <span class="section-idx">04</span>
-        <span class="section-title">Activity</span>
-      </div>
-      <a class="github-graph-link" id="github-graph-link" href="https://github.com/trusten5" target="_blank" rel="noopener noreferrer">
-        <img src="https://ghchart.rshah.org/5fd4a0/trusten5" alt="Trusten's GitHub contribution graph" loading="lazy"
-             onerror="this.closest('a').style.display='none'; document.getElementById('github-graph-caption').style.display='none'; document.getElementById('github-graph-fallback').style.display='block';" />
-      </a>
-      <p class="github-graph-caption" id="github-graph-fallback" style="display:none;">
-        graph unavailable right now — see commit activity directly on
-        <a href="https://github.com/trusten5" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">github.com/trusten5</a>
-      </p>
-      <p class="github-graph-caption" id="github-graph-caption">commit activity, live from GitHub</p>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-      <span class="footer-name">Trusten Lehmann-Karp · HMC '28</span>
-      <div class="footer-links">
-        <a class="footer-link" href="mailto:tlehmannkarp@g.hmc.edu">email</a>
-        <a class="footer-link" href="https://github.com/trusten5" target="_blank" rel="noopener noreferrer">github</a>
-        <a class="footer-link" href="https://linkedin.com/in/trustenlk" target="_blank" rel="noopener noreferrer">linkedin</a>
-      </div>
-    </footer>
-
-  </main>
+  </header>
 
 </div>
+</div>
 
-<!-- Modals -->
-<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
-  <div class="modal" id="modal-box" role="dialog" aria-modal="true" aria-label="Project details" tabindex="-1">
-    <button class="modal-close" onclick="closeModal()">close ✕</button>
-    <div id="modal-content"></div>
+<main>
+  <div class="band">
+  <div class="wrap">
+    <section class="intro has-map">
+      <div class="intro-text">
+        <p class="lede">I’m an engineering student at Harvey Mudd. I build FPGA and embedded hardware, and the machine learning that makes sense of its data.</p>
+        <svg class="trace" viewBox="0 0 640 62" role="img" aria-labelledby="trace-title">
+          <title id="trace-title">Logic trace of the 32-bit word 0x1234BEEF on the board-to-board link, with its clock above</title>
+          <path class="trace-clk" d="M0 22 H32 V6 H41.0 V22 H50 V6 H59.0 V22 H68 V6 H77.0 V22 H86 V6 H95.0 V22 H104 V6 H113.0 V22 H122 V6 H131.0 V22 H140 V6 H149.0 V22 H158 V6 H167.0 V22 H176 V6 H185.0 V22 H194 V6 H203.0 V22 H212 V6 H221.0 V22 H230 V6 H239.0 V22 H248 V6 H257.0 V22 H266 V6 H275.0 V22 H284 V6 H293.0 V22 H302 V6 H311.0 V22 H320 V6 H329.0 V22 H338 V6 H347.0 V22 H356 V6 H365.0 V22 H374 V6 H383.0 V22 H392 V6 H401.0 V22 H410 V6 H419.0 V22 H428 V6 H437.0 V22 H446 V6 H455.0 V22 H464 V6 H473.0 V22 H482 V6 H491.0 V22 H500 V6 H509.0 V22 H518 V6 H527.0 V22 H536 V6 H545.0 V22 H554 V6 H563.0 V22 H572 V6 H581.0 V22 H590 V6 H599.0 V22 H608 H640" pathLength="1" />
+          <path class="trace-data" d="M0 54 H32 H50 H68 H86 V34 H104 V54 H122 H140 V34 H158 V54 H176 H194 H212 V34 H230 H248 V54 H266 V34 H284 V54 H302 H320 V34 H338 V54 H356 V34 H374 H392 H410 H428 H446 V54 H464 V34 H482 H500 H518 V54 H536 V34 H554 H572 H590 H608 V54 H640" pathLength="1" />
+        </svg>
+        <p class="trace-label"><span>xcom_clk / xcom_data</span><span>0x1234BEEF</span></p>
+        <p class="now"><strong>Now:</strong> putting a RISC-V core into QICK, an open-source quantum control system, on a Xilinx RFSoC FPGA (<a href="clinic/">HMC Clinic, sponsored by HRL Laboratories</a>).</p>
+      </div>
+      <svg class="board-map" viewBox="0 0 480 400" role="group" aria-label="Map of my projects, drawn as a circuit board">
+        <rect class="pcb" x="4" y="4" width="472" height="392" rx="10"/>
+        <circle class="hole" cx="20" cy="20" r="5"/>
+        <circle class="hole" cx="460" cy="20" r="5"/>
+        <circle class="hole" cx="20" cy="380" r="5"/>
+        <circle class="hole" cx="460" cy="380" r="5"/>
+        <rect class="pad" x="178" y="147" width="12" height="6"/>
+        <rect class="pad" x="290" y="147" width="12" height="6"/>
+        <rect class="pad" x="178" y="192" width="12" height="6"/>
+        <rect class="pad" x="290" y="192" width="12" height="6"/>
+        <rect class="pad" x="178" y="237" width="12" height="6"/>
+        <rect class="pad" x="290" y="237" width="12" height="6"/>
+        <rect class="chip" x="190" y="130" width="100" height="130"/>
+        <circle class="pin1" cx="198" cy="138" r="2.5"/>
+        <text class="ref" x="190" y="122">U1</text>
+        <text class="chip-mark" x="240" y="188" text-anchor="middle">TLK</text>
+        <text class="chip-code" x="240" y="204" text-anchor="middle">HMC-28</text>
+        <a class="part" href="asv/" aria-label="Autonomous surface vehicle" style="--i:0">
+          <path class="trc" d="M152 67 H162 L170 75 V142 L178 150 H178" pathLength="1"/>
+          <rect class="body" x="28" y="40" width="124" height="54"/>
+          <rect class="pad" x="144" y="64" width="6" height="6"/>
+          <text class="ref" x="28" y="34">U2</text>
+          <text class="name" x="40" y="64">ASV</text>
+          <text class="sub" x="40" y="80">autonomous boat</text>
+        </a>
+        <a class="part" href="about/" aria-label="About me" style="--i:1">
+          <path class="trc" d="M152 200 H160 L165 195 H178" pathLength="1"/>
+          <rect class="body" x="28" y="173" width="124" height="54"/>
+          <rect class="pad" x="144" y="197" width="6" height="6"/>
+          <text class="ref" x="28" y="167">J1</text>
+          <text class="name" x="40" y="197">About</text>
+          <text class="sub" x="40" y="213">soccer, Mudd</text>
+        </a>
+        <a class="part" href="message-display/" aria-label="WiFi message display" style="--i:2">
+          <path class="trc" d="M152 333 H162 L170 325 V248 L178 240 H178" pathLength="1"/>
+          <rect class="body" x="28" y="306" width="124" height="54"/>
+          <rect class="pad" x="144" y="330" width="6" height="6"/>
+          <text class="ref" x="28" y="300">U4</text>
+          <text class="name" x="40" y="330">WiFi display</text>
+          <text class="sub" x="40" y="346">ESP32-S3</text>
+        </a>
+        <a class="part" href="clinic/" aria-label="RISC-V quantum control on RFSoC" style="--i:3">
+          <path class="trc" d="M328 67 H318 L310 75 V142 L302 150 H302" pathLength="1"/>
+          <rect class="body" x="328" y="40" width="124" height="54"/>
+          <rect class="pad" x="330" y="64" width="6" height="6"/>
+          <text class="ref" x="328" y="34">U3</text>
+          <text class="name" x="344" y="64">RISC-V / QICK</text>
+          <text class="sub" x="344" y="80">HMC Clinic</text>
+        </a>
+        <a class="part" href="https://github.com/trusten5/casefile" rel="noopener" aria-label="Casefile on GitHub" style="--i:4">
+          <path class="trc" d="M328 200 H320 L315 195 H302" pathLength="1"/>
+          <rect class="body" x="328" y="173" width="124" height="54"/>
+          <rect class="pad" x="330" y="197" width="6" height="6"/>
+          <text class="ref" x="328" y="167">U5</text>
+          <text class="name" x="344" y="197">Casefile</text>
+          <text class="sub" x="344" y="213">job-search app</text>
+        </a>
+        <a class="part" href="homelab/" aria-label="Home lab automation stack" style="--i:5">
+          <path class="trc" d="M328 333 H318 L310 325 V248 L302 240 H302" pathLength="1"/>
+          <rect class="body" x="328" y="306" width="124" height="54"/>
+          <rect class="pad" x="330" y="330" width="6" height="6"/>
+          <text class="ref" x="328" y="300">U6</text>
+          <text class="name" x="344" y="330">Home lab</text>
+          <text class="sub" x="344" y="346">10 services</text>
+        </a>
+        <text class="ref" x="36" y="384">TLK-01 · REV 2026-12</text>
+      </svg>
+    </section>
   </div>
+  </div>
+
+  <div class="wrap">
+    <section class="featured" aria-labelledby="featured-title">
+      <h2 class="collection-label" id="featured-title">Selected work</h2>
+
+      <article class="feature">
+        <img class="feature-img" src="img/asv/dana-point.jpg" width="1250" height="695"
+             alt="The autonomous surface vehicle floating at Dana Point: a PVC frame on orange pool-noodle floats, with a winch and a black electronics box" />
+        <div>
+          <h2><a href="asv/">Autonomous surface vehicle</a></h2>
+          <p class="feature-what">A boat that drives out, lowers a sensor payload on a winch and logs light, temperature and depth. Deployed in the ocean at Dana Point.</p>
+          <p class="spec">α = 0.855 m⁻¹<span class="sep">·</span>R² = 0.963<span class="sep">·</span>3 analog sensor circuits</p>
+          <p class="feature-meta">Harvey Mudd E80: Experimental Engineering · Team of 4 · Teensy 4.0, op-amp signal conditioning, MATLAB · May 2025</p>
+        </div>
+      </article>
+
+      <article class="feature">
+        <img class="feature-img diagram" src="img/clinic/wave_packet.png" width="2600" height="1436"
+             alt="Simulation waveform of the communication link: one 40-bit packet carrying 0x1234BEEF through the transmit and receive state machines" />
+        <div>
+          <h2><a href="clinic/">RISC-V quantum control on RFSoC</a></h2>
+          <p class="feature-what">An open-source HMC Clinic project integrating a RISC-V core with QICK, including a multi-board communication link and a timed bridge into QICK's signal generators.</p>
+          <p class="spec">6,000 / 6,000 words<span class="sep">·</span>100,000-word soak, 0 errors<span class="sep">·</span>500 MHz timing met</p>
+          <p class="feature-meta">Sponsored by HRL Laboratories · I lead the communication module and a hardware accelerator · Sep 2026 to now</p>
+        </div>
+      </article>
+
+      <article class="feature feature-text">
+        <div>
+          <h2><a href="message-display/">WiFi message display</a></h2>
+          <p class="feature-what">A physical inbox: messages arrive over MQTT, a NeoPixel ring signals that one is waiting, and an RFID tap reveals it on an OLED.</p>
+          <p class="spec">ESP32-S3<span class="sep">·</span>MQTT<span class="sep">·</span>MFRC522 RFID<span class="sep">·</span>128×64 OLED</p>
+          <p class="feature-meta">Solo · Embedded C++ / Arduino · Open source · 2026</p>
+        </div>
+      </article>
+
+    </section>
+
+    <section class="experience" aria-labelledby="experience-title">
+      <h2 id="experience-title">Selected experience</h2>
+      <ol class="experience-list">
+        <li class="experience-row">
+          <span class="experience-date">Summer 2026</span>
+          <div>
+            <h3>AI/ML Engineering Intern <span>· EXL</span></h3>
+            <p>Architected a news NLP pipeline and transformer enrichment layer for topic, intent, format, political orientation, industry and entity-level sentiment.</p>
+          </div>
+        </li>
+        <li class="experience-row">
+          <span class="experience-date">2025–26</span>
+          <div>
+            <h3>Machine Learning Engineer <span>· Priori Sport</span></h3>
+            <p>Built xG and xA models on 3.2M+ professional and collegiate soccer events, validating model behavior against match film with analysts and engineers.</p>
+          </div>
+        </li>
+        <li class="experience-row">
+          <span class="experience-date">Summer 2025</span>
+          <div>
+            <h3>Software Engineering Intern <span>· Astral</span></h3>
+            <p>Developed a modular Python SDK for rapidly prototyping AI agents across multiple LLM backends.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="more" aria-labelledby="more-title">
+      <h2 id="more-title">More work</h2>
+      <ul class="rows">
+        <li class="row">
+          <a class="row-title" href="homelab/">Home lab automation stack</a>
+          <span class="row-what">Ten self-hosted services and local LLMs, remotely controlled without exposing internal services</span>
+          <span class="row-where link">Write-up</span>
+        </li>
+        <li class="row">
+          <a class="row-title" href="https://github.com/trusten5/casefile">Casefile</a>
+          <span class="row-what">Job-search app with a daily feed scraped from about 225 companies</span>
+          <span class="row-where link">GitHub</span>
+        </li>
+      </ul>
+    </section>
+
+  </div>
+</main>
+
+<div class="wrap">
+  <footer class="site-foot">
+    <span>B.S. Engineering, Harvey Mudd College, 2028 · Dean's List · NCAA DIII soccer</span>
+    <nav aria-label="Elsewhere">
+      <a href="mailto:tlehmannkarp@g.hmc.edu">Email</a>
+      <a href="resume.pdf">Resume</a>
+      <a href="https://github.com/trusten5">GitHub</a>
+      <a href="https://linkedin.com/in/trustenlk">LinkedIn</a>
+    </nav>
+  </footer>
+
 </div>
-
-<script>
-const projects = {
-
-  asv: `
-    <h2 class="modal-title">Autonomous Surface Vehicle</h2>
-    <p class="modal-sub">E80: Experimental Engineering — Harvey Mudd College, May 2025</p>
-    <a class="modal-link" href="E80_Final_Report.pdf" target="_blank" rel="noopener noreferrer">read the full report →</a>
-    <img class="modal-img" src="asv_poster.jpg" alt="Trusten presenting the ASV at the E80 poster session" />
-    <div class="modal-body">
-      <p>
-        Built a fully autonomous surface vehicle that deploys a sensor payload via a motorized winch
-        to collect depth-resolved luminosity and temperature data. Deployed at Dana Point Beach —
-        measured light attenuation consistent with Beer-Lambert law (α = 0.855 m⁻¹, R² = 0.963).
-        Three analog sensor circuits designed from scratch.
-      </p>
-      <div class="modal-tags">
-        <span>C++ / Teensy 4.0</span>
-        <span>Op-Amp Circuit Design</span>
-        <span>MATLAB</span>
-        <span>Autonomous Navigation</span>
-        <span>3D Printed Payload</span>
-        <span>Ocean Deployment</span>
-      </div>
-    </div>
-  `,
-
-  casefile: `
-    <h2 class="modal-title">Casefile</h2>
-    <p class="modal-sub">Next.js 16 · Postgres · Clerk · Stripe · Vercel</p>
-    <a class="modal-link" href="https://casefile.site" target="_blank" rel="noopener noreferrer">visit casefile.site →</a>
-    <a class="modal-link" href="https://github.com/trusten5/casefile" target="_blank" rel="noopener noreferrer" style="margin-left: 16px;">view on github →</a>
-    <div class="modal-body">
-      <p>
-        A full-stack job-search platform built solo, end to end: a public feed aggregating live
-        postings scraped daily across roughly 225 companies via the Greenhouse, Lever, and Ashby
-        APIs, paired with an application tracker (funnel view) and a networking/referral tracker.
-        Auth runs through <strong>Clerk</strong>, billing through <strong>Stripe</strong>, and the
-        schema lives in a production Postgres database on Supabase.
-      </p>
-      <p>
-        Scraping runs on an automated cron schedule with self-healing dead-link detection, so
-        listings stay accurate with zero manual upkeep — schema design through production deploy
-        on Vercel, one person end to end.
-      </p>
-      <p>
-        Beyond the feed: funnel-view application tracking, a referral/networking graph, saved
-        searches, and an admin moderation workflow for user-reported issues. Built to solve my own
-        job search — one place for postings, applications, and the people I'd talked to, instead
-        of three disconnected tools.
-      </p>
-      <div class="modal-tags">
-        <span>Next.js 16 / React 19</span>
-        <span>TypeScript</span>
-        <span>Postgres (Supabase)</span>
-        <span>Clerk Auth</span>
-        <span>Stripe Billing</span>
-        <span>Cron Scraping Pipeline</span>
-      </div>
-    </div>
-  `,
-
-  soccer: `
-    <h2 class="modal-title">Soccer Analytics Pipeline</h2>
-    <p class="modal-sub">Priori Sport — production ML for professional tracking data</p>
-    <div class="modal-body">
-      <p>
-        Production xG and xA models trained on 3.2M+ tracking events for MLS and NCAA clients.
-        Work spans spatiotemporal feature engineering, model evaluation, and pipeline infrastructure
-        bridging raw data with match film for coaching workflows. Promoted from intern to ML Engineer.
-      </p>
-      <p style="font-size: 12px; color: var(--ink-3);">
-        Code is proprietary. Details available on request.
-      </p>
-      <div class="modal-tags">
-        <span>Python</span>
-        <span>XGBoost</span>
-        <span>Spatiotemporal Features</span>
-        <span>Pandas / NumPy</span>
-        <span>scikit-learn</span>
-      </div>
-    </div>
-  `,
-
-  rfid: `
-    <h2 class="modal-title">WiFi Message Display</h2>
-    <p class="modal-sub">ESP32 · MQTT · RFID-RC522 · SSD1306 OLED</p>
-    <a class="modal-link" href="https://github.com/trusten5/esp32-wifi-message-display" target="_blank" rel="noopener noreferrer">view on github →</a>
-    <div class="modal-body">
-      <p>
-        WiFi-connected physical message display built on an ESP32. An LED ring lights up when
-        a message arrives over MQTT — tapping a paired NFC fob reveals it on a 128×64 OLED.
-        Also rotates through a live weather display, dual-timezone clock, and pixel-art animations.
-      </p>
-      <div class="modal-tags">
-        <span>ESP32</span>
-        <span>RFID-RC522</span>
-        <span>C++ / Arduino</span>
-        <span>MQTT / Adafruit IO</span>
-        <span>SSD1306 OLED</span>
-        <span>NeoPixel</span>
-      </div>
-    </div>
-  `,
-
-  homelab: `
-    <h2 class="modal-title">Home Lab Automation Stack</h2>
-    <p class="modal-sub">Docker Compose · Ollama · Caddy · FastAPI · WhatsApp<span class="blink-cursor" aria-hidden="true">_</span></p>
-    <a class="modal-link" href="https://github.com/trusten5/home-lab" target="_blank" rel="noopener noreferrer">view on github →</a>
-    <img class="modal-img" src="homelab_architecture.svg" alt="Architecture diagram: WhatsApp routes into a FastAPI bridge, which reaches into a LAN-only Docker network fronted by Caddy, with Ollama running as a separate host process" />
-    <div class="modal-body">
-      <p>
-        Ten Docker services on one home-network host: chat UIs for local models (Open WebUI,
-        LibreChat) alongside a personal knowledge base (AnythingLLM), OCR document search
-        (Paperless-ngx), private metasearch (SearXNG), a container-stats dashboard (Homepage),
-        and a monitoring stack (Uptime Kuma, ntfy, Portainer) — all fronted by Caddy as a single
-        reverse proxy. Ollama runs directly
-        on the host, serving <strong>deepseek-r1:8b</strong> for chat and <strong>qwen2.5vl:7b</strong>
-        for OCR to every container that needs inference.
-      </p>
-      <p>
-        Everything sits on one Docker network behind Caddy, which maps clean <code>*.home</code>
-        hostnames to each container — including <code>console.home</code> for lab-console's own
-        web dashboard — instead of remembering port numbers. Ollama lives outside
-        Docker on the host itself — containers reach it through <code>host.docker.internal</code>
-        rather than over the network. None of it leaves the LAN: no port forwarding, no public
-        DNS, no tunnel. The <code>*.home</code> addresses only resolve on my own machine, via
-        manual <code>/etc/hosts</code> entries.
-      </p>
-      <p>
-        Built for local-only inference — privacy and zero marginal cost per query — and as a
-        real excuse to get hands-on with Docker networking and a reverse proxy instead of just
-        reading about them. Three scripts close the loop on a personal knowledge base: a reading
-        digest, a daily arXiv/HuggingFace tracker, and a handwritten-notes transcriber all land
-        in AnythingLLM automatically instead of staying scattered across apps. A fourth watches
-        job boards by keyword — no LLM needed for that one. The most interesting part, though,
-        wasn't any dashboard — it was the WhatsApp bridge that lets me trigger any of it remotely,
-        since a dashboard I have to be at my desk to check isn't that useful. Every webhook is
-        HMAC-verified against a phone-number allowlist that fails closed: no match means silence,
-        not even an error reply.
-      </p>
-      <p style="font-size: 12px; color: var(--ink-3);">
-        Everything above stays on the LAN — no public link, screenshots only.
-      </p>
-      <div class="modal-tags">
-        <span>Docker Compose</span>
-        <span>Ollama / Local LLMs</span>
-        <span>RAG / AnythingLLM</span>
-        <span>Python Automation</span>
-        <span>FastAPI</span>
-        <span>WhatsApp Bridge</span>
-      </div>
-    </div>
-  `,
-
-  ghostpost: `
-    <h2 class="modal-title">GhostPost</h2>
-    <p class="modal-sub">TypeScript · Claude API · OpenRouter · ffmpeg · launchd</p>
-    <a class="modal-link" href="https://github.com/trusten5/ghostpost" target="_blank" rel="noopener noreferrer">view on github →</a>
-    <div class="modal-body">
-      <p>
-        An AI content pipeline that drafts, renders, and posts slideshow-style videos to a
-        faceless TikTok account five times a day, unattended. Every post is grounded in real data
-        pulled live from a production database, and cross-run memory keeps it from reusing a hook
-        or tactic it's already tried. Slides render as static images first, then get encoded into
-        a silent vertical video via <code>ffmpeg</code> for TikTok's upload requirements.
-      </p>
-      <p>
-        A daily generate → render → post cycle takes over automatically once a manually-built
-        backlog of posts runs out, so the pipeline transitions itself from burst-mode to steady
-        daily output with no manual flag-flipping. LLM calls route through OpenRouter first to
-        spend down free credit before falling back to a direct Anthropic call, and a separate
-        research step uses Anthropic's native <code>web_search</code> tool to surface real, timely
-        source material beyond what's in the database.
-      </p>
-      <p>
-        Nothing runs through a third-party email service or a review dashboard — the whole cycle
-        is silent by design; the only signal something broke is a failure alert scripted directly
-        through Mail.app via AppleScript.
-      </p>
-      <div class="modal-tags">
-        <span>TypeScript</span>
-        <span>Claude API</span>
-        <span>OpenRouter Routing</span>
-        <span>TikTok Auto-Posting</span>
-        <span>ffmpeg</span>
-        <span>launchd</span>
-      </div>
-    </div>
-  `,
-};
-
-let lastFocused = null;
-
-function openModal(id, trigger) {
-  lastFocused = trigger || document.activeElement;
-  document.getElementById('modal-content').innerHTML = projects[id] || '';
-  document.getElementById('modal-overlay').classList.add('open');
-  document.body.style.overflow = 'hidden';
-  document.getElementById('modal-box').focus();
-}
-
-function closeModal(e) {
-  if (e && e.target !== document.getElementById('modal-overlay') && !e.target.classList.contains('modal-close')) return;
-  document.getElementById('modal-overlay').classList.remove('open');
-  document.body.style.overflow = '';
-  if (lastFocused) lastFocused.focus();
-}
-
-document.addEventListener('keydown', e => {
-  const overlay = document.getElementById('modal-overlay');
-  if (!overlay.classList.contains('open')) return;
-
-  if (e.key === 'Escape') {
-    closeModal({ target: overlay });
-    return;
-  }
-
-  if (e.key === 'Tab') {
-    const modal = document.getElementById('modal-box');
-    const focusable = modal.querySelectorAll('a[href], button');
-    if (!focusable.length) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  }
-});
-</script>
-
 </body>
 </html>
