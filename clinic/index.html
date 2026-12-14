@@ -41,7 +41,7 @@
 
 
     <dl class="facts">
-      <div><dt>My role</dt><dd>Communication module and the hardware accelerator’s result interface</dd></div>
+      <div><dt>My role</dt><dd>Communication module, and an interface for a future hardware accelerator</dd></div>
       <div><dt>Team</dt><dd>HMC Engineering Clinic, sponsored by HRL Laboratories</dd></div>
       <div><dt>When</dt><dd>Sep 2026 to now</dd></div>
       <div><dt>Source</dt><dd><a href="https://github.com/juliacygong/HRL_clinic">Public team repository on GitHub</a></dd></div>
@@ -58,10 +58,10 @@
       <p><strong>QICK</strong> (the Quantum Instrumentation Control Kit) generates and reads the RF pulses that control qubits on a Xilinx RFSoC FPGA. Its pulse timing is normally sequenced by the custom <code>tprocv2</code> processor. Our goal is to integrate <strong>RISC-Q</strong>, a RISC-V-compatible core, while retaining QICK's signal generators, readouts and DSP.</p>
 
       <h2>What I'm building</h2>
-      <p>I work on two parts of the integration:</p>
+      <p>My parts of the integration:</p>
       <ul>
         <li><strong>The communication module</strong>, which lets multiple ZCU216 boards exchange 32-bit words, synchronize their start and agree on time through memory-mapped registers.</li>
-        <li><strong>The accelerator’s result interface</strong>, written in SpinalHDL. Reads block until the result is ready, so the core stalls instead of picking up a stale correction.</li>
+        <li><strong>A slot for a hardware accelerator</strong>, written in SpinalHDL. It is a blocking result interface: an early read stalls the core instead of returning a stale correction. No accelerator has been built into it yet.</li>
       </ul>
       <p>The integration adapts the interfaces around the processor while retaining QICK's existing signal-generation, readout and DSP blocks.</p>
 
@@ -91,11 +91,8 @@
         <figcaption>XCOM uses 467 LUTs (1.2% of the design) and 1,166 flip-flops (2.3%).</figcaption>
       </figure>
 
-      <h2>Verification changed the design</h2>
-      <p>Formal verification found that a scheduled word could be lost if the signal generator was not ready on its release cycle, and that the tenth pending pulse exceeded the queue's capacity. Those counterexamples led to a four-entry output buffer and sticky <code>dropOut</code>, <code>dropSched</code> and <code>late</code> flags.</p>
-
       <h2>Status</h2>
-      <p>In progress. Loopback, pin-mux, timing and single-board synchronization are verified. The next communication milestone is two ZCU216 boards connected by a cable with a shared clock. The wave-word bridge has simulation and formal results; full end-to-end operation with the signal-generator path is still being integrated.</p>
+      <p>In progress. Loopback, pin-mux, timing and single-board synchronization are verified. The next communication milestone is two ZCU216 boards connected by a cable with a shared clock. Teammates are connecting the rest of the integration, including the path to QICK's signal generators.</p>
 
       <h2>Open source</h2>
       <p>The team's work is public. Our repository preserves the full history of both upstream projects in one tree: QICK at the root and RISC-Q under <code>risc-q/</code>. That makes the integration reproducible with a normal clone and lets us continue pulling changes from both upstreams.</p>
